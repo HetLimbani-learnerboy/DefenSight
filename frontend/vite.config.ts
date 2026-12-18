@@ -6,9 +6,9 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 const cesiumSource = "node_modules/cesium/Build/Cesium";
 const cesiumBaseUrl = "cesiumStatic";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   server: {
-    proxy: { "/api/": "http://127.0.0.1:8000" },
+    proxy: { "/api/": mode === "local-rds" ? "http://127.0.0.1:18054" : "http://127.0.0.1:8000" },
   },
   plugins: [
     react(),
@@ -46,4 +46,4 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 0,
   },
-});
+}));

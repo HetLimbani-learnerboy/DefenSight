@@ -1,3 +1,4 @@
+import { localIdentity } from "../localIdentity";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { InventoryItem } from "../types";
@@ -42,7 +43,7 @@ async function requestRecommendation(payload: TransferRequest): Promise<Recommen
   const base = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
   const response = await fetch(`${base}/api/optimization/recommend`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...localIdentity("/api/optimization/recommend") },
     body: JSON.stringify(payload),
   });
   if (!response.ok) {

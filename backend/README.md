@@ -134,3 +134,16 @@ The PostgreSQL connection and transfer integration tests are opt-in and require 
 - `AUTH_REQUIRED` validation fails: configure Cognito pool, region and client values; production cannot disable authentication.
 - Attachment upload returns 503: configure `S3_BUCKET_NAME`, region and IAM permission through the normal AWS credential chain.
 - PostgreSQL integration tests skip: configure the isolated `TEST_DATABASE_URL`; no configured test database means those behaviors remain unverified.
+
+### Optional local RDS profile
+
+For a workstation with a separately provisioned `backend/.venv/rohan.env`, run the following from `backend` in PowerShell. The profile contains a restricted application URL with `sslmode=verify-full` and an absolute RDS CA bundle path. Keep it private. Recreating the virtual environment removes this profile and certificate. A pre-existing process-level DATABASE_URL or STORAGE_MODE overrides Uvicorn's env file, so use a fresh terminal without those overrides.
+
+```powershell
+$env:LOCAL_AUTH_ENABLED = "true"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .venv/rohan.env --host 127.0.0.1 --port 18054
+```
+
+Check http://127.0.0.1:18054/health for PostgreSQL storage. Run `npm run dev -- --mode local-rds --host 127.0.0.1` from frontend with VITE_API_BASE_URL empty. This development mode uses seeded roles for the Stage 1 walkthrough. Keep both servers on loopback. Close the backend terminal after testing to clear the development authentication flag.
+
+Only the current approved network can connect. If your public IP changes, replace the development security group's previous /32 rule. Keep schema migrations separate from the application role.
