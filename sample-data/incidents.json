@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Sample infrastructure assessment",
+    "category": "Infrastructure",
+    "description": "Synthetic demonstration incident; not a real event.",
+    "latitude": 23.0225,
+    "longitude": 72.5714,
+    "severity": "high",
+    "assessment_status": "under_review"
+  },
+  {
+    "title": "Sample access disruption report",
+    "category": "Transport infrastructure",
+    "description": "Fictional report used to demonstrate the incident workflow.",
+    "latitude": 23.035,
+    "longitude": 72.58,
+    "severity": "medium",
+    "assessment_status": "unassessed"
+  }
+]

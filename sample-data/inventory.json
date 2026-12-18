@@ -1,0 +1,23 @@
+[
+  {
+    "warehouse_id": "WH-A",
+    "item_name": "Medical Kit",
+    "quantity": 20,
+    "minimum_stock": 50,
+    "expiry_date": "2027-06-30"
+  },
+  {
+    "warehouse_id": "WH-B",
+    "item_name": "Medical Kit",
+    "quantity": 150,
+    "minimum_stock": 40,
+    "expiry_date": "2027-12-31"
+  },
+  {
+    "warehouse_id": "WH-C",
+    "item_name": "Medical Kit",
+    "quantity": 90,
+    "minimum_stock": 30,
+    "expiry_date": "2027-09-30"
+  }
+]

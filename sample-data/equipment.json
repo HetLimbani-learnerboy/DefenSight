@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Generator Demo 01",
+    "category": "Power support",
+    "warehouse_id": "WH-A",
+    "condition": "healthy",
+    "health_score": 92,
+    "serial_number": "DEMO-GEN-001"
+  },
+  {
+    "name": "Generator Demo 02",
+    "category": "Power support",
+    "warehouse_id": "WH-B",
+    "condition": "maintenance",
+    "health_score": 43,
+    "serial_number": "DEMO-GEN-002"
+  },
+  {
+    "name": "Emergency Lighting Kit",
+    "category": "Emergency support",
+    "warehouse_id": "WH-A",
+    "condition": "monitor",
+    "health_score": 68,
+    "serial_number": "DEMO-LGT-003"
+  }
+]
