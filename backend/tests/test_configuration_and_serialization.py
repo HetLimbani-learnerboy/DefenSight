@@ -31,6 +31,17 @@ def test_remote_postgres_configuration_enforces_tls_without_printing_url(monkeyp
     assert "test-only-password" not in repr(configured)
 
 
+@pytest.mark.parametrize("mode,expected", [("disable", "require"), ("verify-full", "verify-full"), ("verify-ca", "verify-ca")])
+def test_remote_url_preserves_credentials_and_certificate_checks(monkeypatch, mode, expected):
+    from sqlalchemy.engine import make_url
+
+    monkeypatch.setenv("STORAGE_MODE", "postgres")
+    monkeypatch.setenv("DATABASE_URL", f"postgresql+psycopg://demo:test%40only@db.example.com/demo?sslmode={mode}")
+    url = make_url(Settings(_env_file=None).database_url)
+    assert url.password == "test@only"
+    assert url.query["sslmode"] == expected
+
+
 def test_local_postgres_configuration_uses_psycopg_and_no_required_tls(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("STORAGE_MODE", "postgres")

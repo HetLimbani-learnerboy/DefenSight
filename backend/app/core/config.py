@@ -73,8 +73,8 @@ class Settings(BaseSettings):
                 raise ValueError("DATABASE_URL must use PostgreSQL (postgresql+psycopg://...).")
             # Require TLS for remote hosts unless the URL explicitly configures it.
             parsed = make_url(self.database_url)
-            if parsed.host and not _is_local_host(parsed.host) and parsed.query.get("sslmode") != "require":
-                self.database_url = str(parsed.update_query_dict({"sslmode": "require"}))
+            if parsed.host and not _is_local_host(parsed.host) and parsed.query.get("sslmode") not in ("require", "verify-ca", "verify-full"):
+                self.database_url = parsed.update_query_dict({"sslmode": "require"}).render_as_string(hide_password=False)
         if min(self.db_pool_size, self.db_pool_timeout, self.db_pool_recycle) < 1 or self.db_max_overflow < 0:
             raise ValueError("Database pool settings must be positive (max overflow may be zero).")
         env = self.environment.lower()
