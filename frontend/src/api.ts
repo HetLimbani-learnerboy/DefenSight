@@ -4,6 +4,7 @@ const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API}${path}`, {
+    signal: AbortSignal.timeout(10000),
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) }
   });

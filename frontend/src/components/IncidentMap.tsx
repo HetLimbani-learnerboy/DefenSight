@@ -1,3 +1,5 @@
+import "cesium/Build/Cesium/Widgets/widgets.css";
+import "../map.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import {
@@ -44,6 +46,8 @@ import {
 
 type Props = {
   incidents: Incident[];
+  reviewId?: string | null;
+  sample?: boolean;
   apiError?: string;
   onRefresh: () => void;
 };
@@ -158,7 +162,7 @@ function formatCoordinates(latitude: number, longitude: number): string {
   return `${Math.abs(latitude).toFixed(3)}°${latitude < 0 ? "S" : "N"} · ${Math.abs(longitude).toFixed(3)}°${longitude < 0 ? "W" : "E"}`;
 }
 
-export default function IncidentMap({ incidents, apiError, onRefresh }: Props) {
+export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, sample }: Props) {
   const workspace = useRef<HTMLDivElement>(null);
   const mapContainer = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Viewer | null>(null);
@@ -407,6 +411,26 @@ export default function IncidentMap({ incidents, apiError, onRefresh }: Props) {
       viewer.selectedEntity = undefined;
     }
   }, [visibleIncidents]);
+
+  // Center a dashboard deep link once, even if incident data arrives after the viewer.
+  const focused = useRef<string | null>(null);
+  useEffect(() => {
+    if (!reviewId) {
+      focused.current = null;
+      return;
+    }
+    const viewer = viewerRef.current;
+    const target = validIncidents.find(item => item.id === reviewId);
+    if (!target || !viewer || viewer.isDestroyed() || focused.current === reviewId) return;
+    focused.current = reviewId;
+    setSelectedIncidentId(reviewId);
+    viewer.selectedEntity = incidentSourceRef.current?.entities.getById(reviewId);
+    viewer.camera.setView({
+      destination: Cartesian3.fromDegrees(target.longitude, target.latitude, 380_000),
+      orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 },
+    });
+    return () => { if (viewer.isDestroyed()) focused.current = null; };
+  }, [reviewId, validIncidents]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -723,7 +747,7 @@ export default function IncidentMap({ incidents, apiError, onRefresh }: Props) {
         <div className="map-title">
           <span className="eyebrow">DEFENSIGHT · GEOSPATIAL</span>
           <h1>India incident map</h1>
-          <span className="map-live-status"><i /> LIVE MAP VIEW</span>
+          <span className="map-live-status"><i /> {sample ? "FICTIONAL SAMPLE" : "LIVE MAP VIEW"}</span>
         </div>
 
         <div className="map-search-wrap">

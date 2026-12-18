@@ -1,5 +1,9 @@
 # DefenSight
 
+[Interactive wireframes](docs/wireframes.html) · [Design system and screen gallery](docs/DESIGN.md)
+
+[Winter Hacks product scope, feature evaluation and UX flow](docs/PRODUCT-FLOW.md)
+
 AI-powered incident intelligence, equipment and inventory management, predictive maintenance, and resource optimization.
 
 ## Stack
@@ -72,7 +76,9 @@ npm run dev
 Open the Vite URL printed in the terminal. The frontend expects the backend at `http://localhost:8000`.
 
 ### 3D India map
-The frontend opens on an interactive Cesium globe centered on India. OpenStreetMap provides the base map and location search; map attribution is shown in the viewer. Search requests use the public Nominatim service and are throttled to respect its usage policy.
+The frontend opens on the winter relief dashboard. Use **Try sample** for the fictional shelter scenario. If all API reads fail on startup, the dashboard labels the offline sample automatically. Refresh to reconnect. API mode displays stock below warehouse minimums. Only the sample includes the three-day demand projection.
+
+Choose **Incident intelligence** for the interactive Cesium globe centered on India, or **Review incident** to open the highest-severity pending incident. OpenStreetMap provides the base map and location search. Map attribution is shown in the viewer. Search requests use the public Nominatim service and are throttled to respect its usage policy.
 
 Cesium ion is optional. Add a Cesium ion access token to `frontend/.env` as `VITE_CESIUM_ION_TOKEN` to enable the World Terrain and OSM 3D Buildings layer controls. Without a token, the map remains usable with an ellipsoid globe and OpenStreetMap imagery. Never commit a real token.
 

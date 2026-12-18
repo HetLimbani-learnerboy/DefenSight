@@ -1,72 +1,98 @@
-import { useEffect, useState } from "react";
-import { Activity, Boxes, BrainCircuit, FileText, LayoutDashboard, Map, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
-import { api } from "./api";
-import type { Equipment, Incident, Summary } from "./types";
-import StatCard from "./components/StatCard";
-import IncidentMap from "./components/IncidentMap";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Activity, FileText, LayoutDashboard, Map, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
+import { useWorkspace } from "./useWorkspace";
+import Dashboard, { ActivityList } from "./Dashboard";
+import { Action, PageHeading, Panel, Row } from "./components/ui";
 
-const emptySummary: Summary = { incident_count: 0, open_incidents: 0, equipment_count: 0, maintenance_required: 0, inventory_records: 0, low_stock_records: 0, data_mode: "Loading" };
+const IncidentMap = lazy(() => import("./components/IncidentMap"));
+const modules = [
+  ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+  ["incidents", "Incident intelligence", "Incidents", Map],
+  ["inventory", "Equipment & inventory", "Inventory", Package],
+  ["predictions", "Predictions", "Predictions", Activity],
+  ["optimization", "Resource optimization", "Transfers", Workflow],
+  ["reports", "Reports & audit", "Reports", FileText],
+] as const;
+
+function currentRoute() {
+  const [path, query] = location.hash.slice(1).split("?");
+  const [page, label] = modules.find(([id]) => id === path) ?? modules[0];
+  return { page, label, review: new URLSearchParams(query).get("review") };
+}
+
+function Sidebar({ page }: { page: string }) {
+  return <aside className="sidebar">
+    <a className="brand" href="#dashboard"><ShieldCheck size={32} aria-hidden/>DefenSight</a>
+    <nav aria-label="Workspace">
+      <div className="caption">Workspace</div>
+      {modules.map(([id, label, , Icon]) =>
+        <a key={id} href={"#" + id} aria-current={page === id ? "page" : undefined}>
+          <Icon size={19} aria-hidden/>{label}
+        </a>)}
+    </nav>
+    <select aria-label="Module" value={page} onChange={event => location.hash = event.target.value}>
+      {modules.map(([id, , short]) => <option key={id} value={id}>{short}</option>)}
+    </select>
+    <div className="rail-note"><b>Winter relief</b><small>Demonstration environment</small></div>
+  </aside>;
+}
 
 export default function App() {
-  const [summary, setSummary] = useState<Summary>(emptySummary);
-  const [incidents, setIncidents] = useState<Incident[]>([]);
-  const [equipment, setEquipment] = useState<Equipment[]>([]);
-  const [page, setPage] = useState("3D Incident Analysis");
-  const [error, setError] = useState("");
-
-  async function load() {
-    try {
-      setError("");
-      const [s, i, e] = await Promise.all([api.summary(), api.incidents(), api.equipment()]);
-      setSummary(s); setIncidents(i); setEquipment(e);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not connect to backend");
+  const [{ page, label, review }, setPage] = useState(currentRoute);
+  const main = useRef<HTMLElement>(null);
+  const workspace = useWorkspace();
+  const { data, demo, loading, updated, offline, failed, refresh, toggleSample } = workspace;
+  useEffect(() => {
+    function navigate() {
+      setPage(currentRoute());
+      window.scrollTo(0, 0);
+      main.current?.focus({preventScroll:true});
     }
-  }
-  useEffect(() => { void load(); }, []);
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => { document.title = label + " | DefenSight"; }, [label]);
 
-  const nav = [
-    ["3D Incident Analysis", Map], ["Dashboard", LayoutDashboard],
-    ["Equipment & Inventory", Package], ["AI Predictions", BrainCircuit],
-    ["Resource Optimization", Workflow], ["Reports & Audit", FileText]
-  ] as const;
-
-  return <div className="app-shell">
-    <aside className="sidebar">
-      <div className="brand"><div className="brand-mark"><ShieldCheck size={22}/></div><div><b>DefenSight</b><small>INCIDENT INTELLIGENCE</small></div></div>
-      <div className="nav-caption">WORKSPACE</div>
-      {nav.map(([label, Icon]) => <button key={label} className={`nav-item ${page === label ? "active" : ""}`} onClick={() => setPage(label)}><Icon size={17}/>{label}</button>)}
-      <div className="sidebar-bottom"><span className="status-dot"/> Demo environment <small>Local / AWS-ready starter</small></div>
-    </aside>
-    <main className={`main${page === "3D Incident Analysis" ? " map-main" : ""}`}>
-      {page === "3D Incident Analysis" ? (
-        <IncidentMap
-          incidents={incidents}
-          apiError={error}
-          onRefresh={() => void load()}
-        />
-      ) : (
-        <>
-          <header className="topbar"><div><span className="eyebrow">DEFENCE SUPPORT PLATFORM</span><h1>{page}</h1></div><button className="refresh" onClick={() => void load()}><RefreshCw size={16}/> Refresh</button></header>
-          {error && <div className="alert">Backend connection error: {error}. Start the FastAPI server and check VITE_API_BASE_URL.</div>}
-          {page === "Dashboard" ? <>
-            <section className="welcome"><div><span className="eyebrow">OVERVIEW</span><h2>Incident & logistics overview</h2><p>Monitor incidents, equipment condition and inventory availability in one workspace.</p></div><span className="demo-pill">SAMPLE DATA / DEMO</span></section>
-            <section className="stats-grid">
-              <StatCard label="REGISTERED INCIDENTS" value={summary.incident_count} hint={`${summary.open_incidents} awaiting verification`}/>
-              <StatCard label="EQUIPMENT RECORDS" value={summary.equipment_count} hint={`${summary.maintenance_required} need maintenance`}/>
-              <StatCard label="INVENTORY RECORDS" value={summary.inventory_records} hint={`${summary.low_stock_records} low-stock records`}/>
-              <StatCard label="OPEN ASSESSMENTS" value={summary.open_incidents} hint="Require authorized review"/>
-            </section>
-            <section className="panel"><div className="panel-heading"><div><h3>Equipment status</h3><p>Latest registered equipment</p></div><Activity size={18}/></div>
-              {equipment.length === 0 ? <p className="muted">No equipment records yet. Add sample data through the API docs.</p> : equipment.slice(0, 6).map(item => <div className="list-row" key={item.id}><div><b>{item.name}</b><small>{item.warehouse_id} · {item.health_score}% health</small></div><span className={`status ${item.condition}`}>{item.condition}</span></div>)}
-            </section>
-            <section className="panel"><div className="panel-heading"><div><h3>Recent incidents</h3><p>Sample incident register</p></div><Boxes size={18}/></div>
-              {incidents.length === 0 ? <p className="muted">No incidents yet. Use the API docs to create your first sample incident.</p> : <div className="table-wrap"><table><thead><tr><th>Incident</th><th>Category</th><th>Severity</th><th>Assessment</th></tr></thead><tbody>{incidents.map(x => <tr key={x.id}><td>{x.title}</td><td>{x.category}</td><td><span className={`status ${x.severity}`}>{x.severity}</span></td><td>{x.assessment_status}</td></tr>)}</tbody></table></div>}
-            </section>
-          </> : <section className="panel placeholder"><div className="placeholder-icon"><Package size={28}/></div><h2>{page}</h2><p>This section is scaffolded in the starter. Its backend API endpoints and data models are ready for extension. Follow README.md for the implementation order.</p><a href={`${import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000"}/docs`} target="_blank" rel="noreferrer">Open interactive backend API documentation ↗</a></section>}
-          <footer>DefenSight · Demonstration environment · AI recommendations require human verification</footer>
-        </>
-      )}
+  const map = page === "incidents";
+  return <div className="shell">
+    <Sidebar page={page}/>
+    <main ref={main} tabIndex={-1} className={map ? "map-main" : "workspace"}>
+      {map ? <Suspense fallback={<p role="status">Loading incident map…</p>}>
+        <IncidentMap incidents={data.incidents ?? []} onRefresh={refresh}
+          reviewId={review} sample={demo}
+          apiError={!demo && failed.includes("incidents") ? "Incident data unavailable" : ""}/>
+      </Suspense> : <>
+        <header className="workspace-bar">
+          <span>Winter relief &nbsp; / &nbsp; <b>{label}</b></span>
+          <div className="tools">
+            <span className="caption cyan">{demo ? "Sample data" : data.summary?.data_mode ?? "API"}</span>
+            {!offline && <button className="text-button" onClick={toggleSample}>{demo ? "Use API" : "Try sample"}</button>}
+            <button className="action" onClick={refresh} disabled={loading}>
+              <RefreshCw size={15} aria-hidden/>{loading ? "Loading…" : "Refresh"}
+            </button>
+          </div>
+        </header>
+        <div role="status">
+          {offline ? <p className="notice">API unavailable. Showing the fictional winter relief scenario. Refresh to reconnect.</p>
+            : !demo && failed.length > 0 && <p className="notice">Could not refresh {failed.join(", ")}. Previous values may be stale.</p>}
+        </div>
+        {page === "dashboard" ? <Dashboard workspace={workspace}/> : <>
+          <PageHeading title={label}><Action href="#dashboard">Dashboard</Action></PageHeading>
+          {page === "inventory" ? <div className="columns">
+            <Panel title="Warehouse stock">{data.inventory?.length ? data.inventory.map(item =>
+              <Row key={item.id} label={item.item_name} detail={item.warehouse_id}>
+                {item.quantity} on hand · {item.minimum_stock} minimum
+              </Row>) : data.inventory ? "No stock records" : "Stock unavailable"}</Panel>
+            <Panel title="Equipment">{data.equipment?.length ? data.equipment.map(item =>
+              <Row key={item.id} label={item.name} detail={item.warehouse_id}>
+                {item.health_score}% · {item.condition}
+              </Row>) : data.equipment ? "No equipment records" : "Equipment unavailable"}</Panel>
+          </div> : page === "reports" ? <Panel title="Activity"><ActivityList events={data.audit}/></Panel>
+            : <Panel title="In development"><p>This module is not available yet.</p></Panel>}
+        </>}
+        <footer className="workspace-footer">{demo ? "Fictional incident and inventory data" :
+          updated ? "Last complete refresh · " + updated : "Demonstration environment"}</footer>
+      </>}
     </main>
   </div>;
 }
