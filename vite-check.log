@@ -1,0 +1,580 @@
+2:38:28 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:28 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:28 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:28 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:28 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:33 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) (x2)
+2:38:33 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:33 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:33 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:33 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) (x2)
+2:38:34 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) (x2)
+2:38:34 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:34 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/incidents
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/audit
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/equipment
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/inventory
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:38:35 pm [vite] http proxy error: /api/reports/summary
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+2:40:33 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+2:40:33 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27) (x2)
+2:40:33 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)
+2:40:34 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)
+2:40:34 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x2)
+2:40:56 pm [vite] (client) Pre-transform error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+2:40:58 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)
+2:40:58 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x2)
+2:41:33 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x3)
+2:41:34 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x4)
+2:41:37 pm [vite] Internal server error: Failed to resolve import "./IncidentIntelligence" from "src/App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/App.tsx:7:33
+  21 |  import Dashboard, { ActivityList } from "./Dashboard";
+  22 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  23 |  import IncidentIntelligence from "./IncidentIntelligence";
+     |                                    ^
+  24 |  const modules = [
+  25 |    ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x5)
+2:41:37 pm [vite] (client) Pre-transform error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+2:41:37 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)
+2:41:39 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x2)
+2:41:39 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x3)
+2:41:39 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x4)
+2:41:42 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x5)
+2:41:42 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x6)
+2:41:45 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x7)
+2:41:49 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x8)
+2:41:54 pm [vite] (client) Pre-transform error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+2:41:54 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)
+2:41:55 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24) (x2)
+2:41:55 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+2:41:55 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27) (x2)
+2:41:55 pm [vite] Internal server error: Failed to resolve import "./incidents.css" from "src/IncidentIntelligence.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/DefenSight/frontend/src/IncidentIntelligence.tsx:7:7
+  19 |  import { MapPin, Plus, X } from "lucide-react";
+  20 |  import { Action, PageHeading, Panel, Row } from "./components/ui";
+  21 |  import "./incidents.css";
+     |          ^
+  22 |  const IncidentMap = lazy(_c = () => import("./components/IncidentMap"));
+  23 |  _c2 = IncidentMap;
+      at TransformPluginContext._formatLog (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41)
+      at TransformPluginContext.error (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16)
+      at normalizeUrl (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7)
+      at async EnvironmentPluginContainer.transform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18)
+      at async loadAndTransform (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27)
+      at async viteTransformMiddleware (file:///D:/DefenSight/frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:37556:24)

@@ -1,5 +1,7 @@
 # DefenSight
 
+**[Read the full project explanation](docs/PROJECT-OVERVIEW.md)** — problem statement, original DefenceSphere AI idea, solution, feature list, user journey, flow diagrams and a worked example.
+
 **[Start here — current features, code map and walkthrough](docs/START-HERE.md)** · [Contributor and agent guide](AGENTS.md) · [API examples](docs/API-EXAMPLES.md)
 
 [Interactive wireframes](docs/wireframes.html) · [Design system and screen gallery](docs/DESIGN.md)
