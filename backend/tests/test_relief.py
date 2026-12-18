@@ -21,8 +21,8 @@ ITEM = "Medical Kit"
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(settings, "storage_mode", "memory")
-    monkeypatch.setattr(store, "_MEMORY", {key: [] for key in store.TABLES})
-    monkeypatch.setattr(store, "dynamodb_table", pytest.fail)
+    monkeypatch.setattr(store, "_MEMORY", {key: [] for key in store._MEMORY})
+    monkeypatch.setattr("app.db.session.get_session_factory", pytest.fail)
     with TestClient(app) as api:
         assert readback(api, INVENTORY) == []
         assert readback(api, AUDIT) == []

@@ -1,3 +1,4 @@
+from decimal import Decimal
 from fractions import Fraction
 from sys import float_info
 
@@ -19,7 +20,7 @@ def _units(value: Fraction) -> int | float:
 
 
 def shortage_prediction(
-    current_stock: int, average_daily_use: float, lead_time_days: int, minimum_stock: int
+    current_stock: int, average_daily_use: float | Decimal, lead_time_days: int, minimum_stock: int
 ) -> dict[str, int | float | bool | str]:
     # Keep the decimal rate exact until after subtracting stock, even for very small gaps.
     expected = Fraction(str(average_daily_use)) * lead_time_days
@@ -54,6 +55,7 @@ def transfer_recommendation(payload: TransferRequest) -> dict[str, str | int | b
     }
     quantity = min(limits.values())
     binding = [name for name, limit in limits.items() if limit == quantity]
+    codes = {"source surplus": "source_reserve", "destination gap": "destination_target", "vehicle capacity": "transport_capacity"}
     limiting_factors = "all three constraints" if len(binding) == 3 else " and ".join(binding)
     destination_after = payload.destination_quantity + quantity
     remaining = max(0, payload.destination_required - destination_after)
@@ -64,6 +66,7 @@ def transfer_recommendation(payload: TransferRequest) -> dict[str, str | int | b
         "recommended_quantity": quantity,
         "source_remaining": payload.source_quantity - quantity,
         "destination_after_transfer": destination_after,
+        "limiting_constraint": ", ".join(codes[name] for name in binding),
         "reason": (
             f"The source can spare {surplus} above reserve. The destination needs {gap} "
             f"to reach {payload.destination_required}. The vehicle holds {payload.transport_capacity}. "
@@ -75,9 +78,9 @@ def transfer_recommendation(payload: TransferRequest) -> dict[str, str | int | b
 
 
 def dashboard_summary():
-    incidents = list_records("incidents")
-    equipment = list_records("equipment")
-    inventory = list_records("inventory")
+    incidents = list_records("incidents", limit=1000000)
+    equipment = list_records("equipment", limit=1000000)
+    inventory = list_records("inventory", limit=1000000)
     return {
         "incident_count": len(incidents),
         "open_incidents": sum(1 for x in incidents if x.get("assessment_status") != "verified"),
@@ -85,5 +88,5 @@ def dashboard_summary():
         "maintenance_required": sum(1 for x in equipment if x.get("condition") in ("maintenance", "critical")),
         "inventory_records": len(inventory),
         "low_stock_records": sum(1 for x in inventory if int(x.get("quantity", 0)) <= int(x.get("minimum_stock", 0))),
-        "data_mode": "AWS DynamoDB" if __import__("app.core.config", fromlist=["settings"]).settings.storage_mode == "aws" else "Local in-memory demo"
+        "data_mode": "PostgreSQL" if __import__("app.core.config", fromlist=["settings"]).settings.storage_mode == "postgres" else "Local in-memory demo"
     }
