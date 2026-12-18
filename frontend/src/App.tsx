@@ -4,6 +4,7 @@ import { useWorkspace } from "./useWorkspace";
 import Dashboard, { ActivityList } from "./Dashboard";
 import { Action, PageHeading, Panel } from "./components/ui";
 import Inventory from "./inventory";
+import Predictions from "./needs";
 
 import IncidentIntelligence from "./IncidentIntelligence";
 const modules = [
@@ -45,13 +46,15 @@ export default function App() {
   const { data, demo, loading, updated, offline, failed, refresh, toggleSample } = workspace;
   useEffect(() => {
     function navigate() {
-      setPage(currentRoute());
+      const route = currentRoute();
+      setPage(route);
+      if (route.page === "reports" && !demo) refresh();
       window.scrollTo(0, 0);
       main.current?.focus({preventScroll:true});
     }
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
-  }, []);
+  }, [demo]);
   useEffect(() => { document.title = label + " | DefenSight"; }, [label]);
 
   return <div className="shell">
@@ -73,10 +76,11 @@ export default function App() {
         </div>
         {page === "dashboard" ? <Dashboard workspace={workspace}/> :
           page === "incidents" ? <IncidentIntelligence workspace={workspace} review={review}/> :
-          page === "inventory" ? <Inventory key={String(demo) + review} workspace={workspace} review={review}/> : <>
+          page === "inventory" ? <Inventory key={String(demo) + review} workspace={workspace} review={review}/> :
+          page === "predictions" ? <Predictions workspace={workspace} review={review}/> : <>
           <PageHeading title={label}><Action href="#dashboard">Dashboard</Action></PageHeading>
-          {page === "reports" ? <Panel title="Activity"><ActivityList events={data.audit}/></Panel>
-            : <Panel title="In development"><p>This module is not available yet.</p></Panel>}
+          {page === "reports" ? <Panel title="Recent workspace activity">{loading && !demo ? <p>Loading activity…</p> : <ActivityList events={data.audit}/>}</Panel>
+            : <Panel title="Transfer preview"><p>Estimate a shortage first to compare projected balances.</p><Action href="#predictions">Open Predictions</Action></Panel>}
         </>}
         <footer className="workspace-footer">{demo ? "Fictional incident and inventory data" :
           updated ? "Last complete refresh · " + updated : "Demonstration environment"}</footer>
