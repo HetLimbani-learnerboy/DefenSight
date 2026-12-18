@@ -74,6 +74,15 @@ async function run() {
     };
     for (const width of [390,1440]) {
       await page.setViewportSize({width,height:880});
+      await page.goto(url+"#simulation");
+      await click("Play");
+      await see("In transit");
+      await click("Simulate WH-B closure");
+      await see("WH-B · Blocked");
+      assert.match(await page.locator('.sim-depots [aria-pressed="true"]').innerText(), /WH-C/);
+      assert.equal(await page.getByLabel("Delivery timeline").inputValue(), "0");
+      await fit();
+      await click("Reopen WH-B");
       await page.goto(url+"#incidents");
       await page.getByText("Estimate needs").focus();
       await page.keyboard.press("Enter");

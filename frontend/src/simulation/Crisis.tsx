@@ -152,6 +152,3 @@ export default function Crisis({exit}:{exit:()=>void}){
     </footer>
   </>;
 }
-
-
-
