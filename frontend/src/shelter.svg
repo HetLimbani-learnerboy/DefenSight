@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" role="img" aria-label="Schematic of North shelter at a river crossing, with West and East depots"><defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#284352"/></pattern></defs><rect width="540" height="310" fill="url(#g)"/><g fill="none"><path transform='translate(0 0)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(9 6)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(18 12)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(27 18)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(36 24)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(45 30)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(54 36)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(63 42)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(72 48)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(81 54)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(90 60)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(99 66)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(108 72)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(117 78)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/>
+<path transform='translate(126 84)' d='M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15' stroke='#26505a'/><path d="M200 -20Q340 60 255 125T340 330" stroke="#23618a" stroke-width="18"/><path d="M-5 220L114 177 204 188 299 115 425 165 550 104 M114 177L80 75 160 -5 M425 165L365 320 M299 115L380 -5" stroke="#8096a4" stroke-width="4"/></g><g font-family="Segoe UI,sans-serif" font-size="15" fill="#eefaff" font-weight="600" stroke="#102938" stroke-width="4" paint-order="stroke"><circle cx="299" cy="115" r="35" fill="#ffba4720" stroke="#ffca72" stroke-width="1" stroke-dasharray="4 3"/><circle cx="299" cy="115" r="9" fill="#ffca72"/><text x="311" y="96">North shelter</text><rect x="106" y="169" width="16" height="16" fill="#5cdeee"/><text x="58" y="209">West · WH-B</text><rect x="417" y="157" width="16" height="16" fill="#5cdeee"/><text x="404" y="198">East · WH-C</text><text x="502" y="32">↑ N</text></g></svg>
