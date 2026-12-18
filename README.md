@@ -71,6 +71,13 @@ npm run dev
 ```
 Open the Vite URL printed in the terminal. The frontend expects the backend at `http://localhost:8000`.
 
+### 3D India map
+The frontend opens on an interactive Cesium globe centered on India. OpenStreetMap provides the base map and location search; map attribution is shown in the viewer. Search requests use the public Nominatim service and are throttled to respect its usage policy.
+
+Cesium ion is optional. Add a Cesium ion access token to `frontend/.env` as `VITE_CESIUM_ION_TOKEN` to enable the World Terrain and OSM 3D Buildings layer controls. Without a token, the map remains usable with an ellipsoid globe and OpenStreetMap imagery. Never commit a real token.
+
+The incident timeline and affected-area overlays are explicitly labelled demonstrations: the incident API currently provides no event timestamps or verified geographic boundaries. Warehouse and infrastructure layers remain unavailable until coordinate data sources are added.
+
 ## 3. AWS setup
 
 ### Configure credentials
