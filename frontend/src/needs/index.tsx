@@ -68,12 +68,12 @@ function Estimate({incidentId, inventory, demo}: EstimateProps) {
     setBusy(true);
     try {
       const required = row.minimum_stock + demand;
-      const shortage = demo ? Math.max(0, Math.trunc(required - row.quantity)) :
+      const shortage = demo ? Math.max(0, required - row.quantity) :
         (await api.shortage({
           item_name: row.item_name, current_stock: row.quantity, minimum_stock: row.minimum_stock,
           average_daily_use: dailyUse, lead_time_days: days
         })).recommended_replenishment;
-      if (!Number.isSafeInteger(shortage) || shortage < 0) throw new Error();
+      if (!Number.isFinite(shortage) || shortage < 0) throw new Error();
       if (request === version.current) setResult({
         destinationId: row.id, demand, shortage, target: shortage ? row.quantity + shortage : required
       });
@@ -93,7 +93,9 @@ function Estimate({incidentId, inventory, demo}: EstimateProps) {
       <div role="status">{busy ? "Estimating…" : result && "Expected demand · " + Number(result.demand.toFixed(2))}</div>
       {error && <p role="alert">{error}</p>}
     </Panel>
-    {result && result.shortage > 0 && <Optimization demo={demo} incidentId={incidentId} inventory={inventory}
-      destinationId={result.destinationId} target={result.target} onViewActivity={() => { location.hash = "reports"; }}/>}
+    {result && result.shortage > 0 && (Number.isSafeInteger(result.target) && Number.isInteger(result.shortage)
+      ? <Optimization demo={demo} incidentId={incidentId} inventory={inventory}
+          destinationId={result.destinationId} target={result.target} onViewActivity={() => { location.hash = "reports"; }}/>
+      : <p role="status">Transfer proposals require a whole-unit target. Review daily use and delivery delay.</p>)}
   </>;
 }
