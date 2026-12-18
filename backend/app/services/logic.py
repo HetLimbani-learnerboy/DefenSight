@@ -1,3 +1,7 @@
+from fractions import Fraction
+from sys import float_info
+
+from app.models.schemas import TransferRequest
 from app.repositories.store import list_records
 
 def maintenance_prediction(health_score: float, operating_hours: float):
@@ -10,15 +14,65 @@ def maintenance_prediction(health_score: float, operating_hours: float):
         "explanation": "Demo estimate based on supplied health score and operating hours; not a validated failure prediction."
     }
 
-def shortage_prediction(current_stock: int, average_daily_use: float, lead_time_days: int, minimum_stock: int):
-    expected = average_daily_use * lead_time_days
-    shortage = max(0, int(expected + minimum_stock - current_stock))
+def _units(value: Fraction) -> int | float:
+    return value.numerator if value.denominator == 1 else float(value)
+
+
+def shortage_prediction(
+    current_stock: int, average_daily_use: float, lead_time_days: int, minimum_stock: int
+) -> dict[str, int | float | bool | str]:
+    # Keep the decimal rate exact until after subtracting stock, even for very small gaps.
+    expected = Fraction(str(average_daily_use)) * lead_time_days
+    target = minimum_stock + expected
+    if target > float_info.max:
+        raise ValueError("The usage and lead time produce a stock target too large to represent.")
+    immediate_deficit = max(0, minimum_stock - current_stock)
+    shortage = _units(max(Fraction(0), target - current_stock))
     return {
-        "estimated_demand_during_lead_time": round(expected, 2),
+        "estimated_demand_during_lead_time": float(expected),
         "recommended_replenishment": shortage,
         "shortage_predicted": shortage > 0,
-        "explanation": "Simple baseline calculation. Replace with a model trained on historical consumption."
+        "explanation": (
+            f"Today's deficit is {immediate_deficit}. The target is {_units(target)} "
+            f"({minimum_stock} reserve + {_units(expected)} expected use). "
+            f"With {current_stock} available, the projected shortage is {shortage}."
+        ),
     }
+
+
+def transfer_recommendation(payload: TransferRequest) -> dict[str, str | int | bool]:
+    surplus = max(0, payload.source_quantity - payload.minimum_reserve)
+    # destination_required is the full target, including the stock already at the destination.
+    gap = max(0, payload.destination_required - payload.destination_quantity)
+    if not gap:
+        raise ValueError("No feasible transfer. Destination stock already meets the target.")
+    if not surplus:
+        raise ValueError("No feasible transfer. Source stock is at or below its reserve.")
+
+    limits = {
+        "source surplus": surplus, "destination gap": gap, "vehicle capacity": payload.transport_capacity,
+    }
+    quantity = min(limits.values())
+    binding = [name for name, limit in limits.items() if limit == quantity]
+    limiting_factors = "all three constraints" if len(binding) == 3 else " and ".join(binding)
+    destination_after = payload.destination_quantity + quantity
+    remaining = max(0, payload.destination_required - destination_after)
+    return {
+        "item_name": payload.item_name,
+        "source_warehouse": payload.source_warehouse,
+        "destination_warehouse": payload.destination_warehouse,
+        "recommended_quantity": quantity,
+        "source_remaining": payload.source_quantity - quantity,
+        "destination_after_transfer": destination_after,
+        "reason": (
+            f"The source can spare {surplus} above reserve. The destination needs {gap} "
+            f"to reach {payload.destination_required}. The vehicle holds {payload.transport_capacity}. "
+            f"The proposal is limited to {quantity} by {limiting_factors}. "
+            f"The remaining shortage would be {remaining}."
+        ),
+        "requires_human_approval": True,
+    }
+
 
 def dashboard_summary():
     incidents = list_records("incidents")
