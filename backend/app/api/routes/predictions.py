@@ -1,5 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from app.models.schemas import DecisionInput
 from app.services.logic import maintenance_prediction, shortage_prediction
 from app.repositories.store import add_audit
 
@@ -10,8 +11,7 @@ class MaintenanceInput(BaseModel):
     health_score: float = Field(ge=0, le=100)
     operating_hours: float = Field(ge=0)
 
-class ShortageInput(BaseModel):
-    item_name: str
+class ShortageInput(DecisionInput):
     current_stock: int = Field(ge=0)
     average_daily_use: float = Field(ge=0)
     lead_time_days: int = Field(ge=0)
@@ -25,6 +25,11 @@ def predict_maintenance(payload: MaintenanceInput):
 
 @router.post("/shortage")
 def predict_shortage(payload: ShortageInput):
-    result = shortage_prediction(payload.current_stock, payload.average_daily_use, payload.lead_time_days, payload.minimum_stock)
+    try:
+        result = shortage_prediction(
+            payload.current_stock, payload.average_daily_use, payload.lead_time_days, payload.minimum_stock
+        )
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
     add_audit("prediction.shortage", "inventory", payload.item_name, str(result))
     return {"item_name": payload.item_name, **result}
