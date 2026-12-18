@@ -28,5 +28,10 @@ export const api = {
   createEquipment: (data: Omit<Equipment, "id">) =>
     request<Equipment>("/api/equipment", { method: "POST", body: JSON.stringify(data) }),
   inventory: () => request<InventoryItem[]>("/api/inventory"),
+  shortage: (input: {item_name:string; current_stock:number; minimum_stock:number;
+    average_daily_use:number; lead_time_days:number}) =>
+    request<{recommended_replenishment:number}>("/api/predictions/shortage", {
+      method:"POST", body:JSON.stringify(input)
+    }),
   audit: () => request<Record<string, unknown>[]>("/api/audit")
 };
