@@ -51,7 +51,7 @@ Treat this guide as the current implementation summary. The product plan capture
 | --- | --- |
 | Winter relief scope, shared shell and six-screen prototype | [Merged PR #2](https://github.com/HetLimbani-learnerboy/DefenSight/pull/2) · 713d083 |
 | Incident Intelligence, manual assessments and timeline | [Merged PR #3](https://github.com/HetLimbani-learnerboy/DefenSight/pull/3) · bbbca2b |
-| Inventory and shortage estimate | Implemented on Rohan after syncing bbbca2b. Update this row after merge. |
+| Equipment, inventory, shortage estimate and project guides | [PR #4](https://github.com/HetLimbani-learnerboy/DefenSight/pull/4) · 144d022 |
 
 The next handoff is a dedicated Predictions flow into transfer review. Reuse the selected incident, warehouse, item, daily use and delay. Pass the **target of 80**, not the shortage of 60, to the recommendation API. For capacity 45, project 15 still missing. Keep actual balances unchanged.
 
