@@ -7,3 +7,5 @@ __pycache__/
 .aws-sam/
 *.pyc
 .DS_Store
+vite-check.log
+*.tsbuildinfo

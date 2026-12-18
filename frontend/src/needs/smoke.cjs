@@ -26,8 +26,7 @@ async function run() {
     const page = await browser.newPage();
     page.setDefaultTimeout(5000);
     let mode = "offline", writes = 0;
-    let releaseTransfer;
-    const delayedTransfer = new Promise(resolve => { releaseTransfer = resolve; });
+    let pending;
     await page.route("**/*", async route => {
       const req = route.request(), path = new URL(req.url()).pathname;
       if (!req.url().startsWith(url)) return route.abort();
@@ -41,8 +40,10 @@ async function run() {
           transport_capacity:payload.transport_capacity});
         if (mode === "transferError") return route.fulfill({status:503,json:{}});
         if (mode === "transferSlow") {
-          await delayedTransfer;
-          return route.fulfill({json:{recommended_quantity:99}});
+          const current = pending;
+          current.started();
+          await current.release;
+          return route.fulfill({status:current.status,json:{recommended_quantity:99}});
         }
       }
       if (path === "/api/inventory" && mode === "reserve") {
@@ -73,6 +74,15 @@ async function run() {
     };
     for (const width of [390,1440]) {
       await page.setViewportSize({width,height:880});
+      await page.goto(url+"#simulation");
+      await click("Play");
+      await see("In transit");
+      await click("Simulate WH-B closure");
+      await see("WH-B · Blocked");
+      assert.match(await page.locator('.sim-depots [aria-pressed="true"]').innerText(), /WH-C/);
+      assert.equal(await page.getByLabel("Delivery timeline").inputValue(), "0");
+      await fit();
+      await click("Reopen WH-B");
       await page.goto(url+"#incidents");
       await page.getByText("Estimate needs").focus();
       await page.keyboard.press("Enter");
@@ -108,7 +118,7 @@ async function run() {
     await page.goto(url+"#predictions?review="+incident.id);
     await page.reload();
     await see("No inventory records");
-    for (const [warehouse_id,quantity,minimum_stock] of [["WH-A",20,50],["WH-B",150,40]])
+    for (const [warehouse_id,quantity,minimum_stock] of [["WH-A",20,50],["WH-B",150,40],["WH-C",10,10]])
       await create("inventory",{warehouse_id,quantity,minimum_stock,item_name:"Medical Kit"});
     mode = "failed";
     await page.reload();
@@ -132,13 +142,23 @@ async function run() {
     const auditCount = async () => (await read("audit")).filter(row => row.action === "optimization.recommendation_created").length;
     assert.equal(await auditCount(),0);
     mode = "transferSlow";
-    await recommend();
-    await see("Calculating recommendation");
-    await capacity("60");
-    releaseTransfer();
-    await page.getByRole("button",{name:/^(Get|Recalculate) recommendation$/}).waitFor();
-    const staleProposal = await page.locator(".opt-result").count();
-    if (staleProposal) console.error("FAIL: late recommendation displayed after capacity changed");
+    const source = page.getByLabel("Source warehouse");
+    for (const status of [200,503]) {
+      const started = Promise.withResolvers(), gate = Promise.withResolvers();
+      pending = {started:started.resolve,release:gate.promise,status};
+      await recommend();
+      await see("Calculating recommendation");
+      await started.promise;
+      if (status === 200) await capacity("60");
+      else await source.selectOption({index:1});
+      const finished = page.waitForEvent("requestfinished",req => req.url().endsWith("/recommend"));
+      gate.resolve();
+      await finished;
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.locator(".opt-result, .optimization [role=alert]").count(),0);
+      await source.selectOption({index:0});
+      await capacity("45");
+    }
     mode = "transferError";
     await capacity("45");
     await recommend();
@@ -193,7 +213,6 @@ async function run() {
     await see("Incident reported");
     assert.equal(writes,beforeSample);
     console.log("Passed offline, responsive, empty, failed, estimate invalidation, retry and memory API activity checks");
-    assert.equal(staleProposal,0,"Late recommendation must not appear after a capacity edit");
   } finally {
     api.kill();
     await browser?.close();

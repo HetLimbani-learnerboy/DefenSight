@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Globe } from "lucide-react";
 import { Activity, FileText, LayoutDashboard, Map, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
 import { useWorkspace } from "./useWorkspace";
 import Dashboard, { ActivityList } from "./Dashboard";
@@ -7,8 +8,10 @@ import Inventory from "./inventory";
 import Predictions from "./needs";
 
 import IncidentIntelligence from "./IncidentIntelligence";
+const Simulation = lazy(() => import("./simulation"));
 const modules = [
   ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
+  ["simulation", "3D supply simulation", "3D simulation", Globe],
   ["incidents", "Incident intelligence", "Incidents", Map],
   ["inventory", "Equipment & inventory", "Inventory", Package],
   ["predictions", "Predictions", "Predictions", Activity],
@@ -57,6 +60,7 @@ export default function App() {
   }, [demo]);
   useEffect(() => { document.title = label + " | DefenSight"; }, [label]);
 
+  if (page === "simulation") return <Suspense fallback={<p role="status">Loading supply globe…</p>}><Simulation/></Suspense>;
   return <div className="shell">
     <Sidebar page={page}/>
     <main ref={main} tabIndex={-1} className="workspace">
