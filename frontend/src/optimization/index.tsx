@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { InventoryItem } from "../types";
 
@@ -83,10 +83,22 @@ export default function Optimization({ demo, incidentId, inventory, destinationI
   const source = sources.find(row => row.id === sourceId) ?? sources[0];
   const parsedCapacity = Number(capacity);
 
-  function clearProposal() { setProposal(null); setError(""); }
+  const revision = useRef(0);
+  useLayoutEffect(() => {
+    revision.current++;
+    setLoading(false);
+    setProposal(null);
+    setError("");
+  }, [demo, incidentId, destinationId, destination?.warehouse_id, destination?.item_name,
+    destination?.quantity, target, source?.id, source?.warehouse_id, source?.quantity,
+    source?.minimum_stock, capacity]);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    clearProposal();
+    const request = ++revision.current;
+    setProposal(null);
+    setError("");
+    setLoading(false);
     if (!destination || !source || !Number.isInteger(parsedCapacity) || parsedCapacity <= 0 || !Number.isInteger(target) || target <= 0) {
       setError("Choose a valid destination and source, and enter a positive whole number for capacity and target.");
       return;
@@ -104,10 +116,13 @@ export default function Optimization({ demo, incidentId, inventory, destinationI
     setLoading(true);
     try {
       const result = demo ? mockedRecommendation(payload) : await requestRecommendation(payload);
-      setProposal(result);
+      if (request === revision.current) setProposal(result);
     } catch (reason) {
+      if (request !== revision.current) return;
       setError(reason instanceof Error ? reason.message : "Recommendation unavailable. Check the connection and retry.");
-    } finally { setLoading(false); }
+    } finally {
+      if (request === revision.current) setLoading(false);
+    }
   }
 
   return <section className="optimization" aria-labelledby="optimization-title">
@@ -124,7 +139,7 @@ export default function Optimization({ demo, incidentId, inventory, destinationI
         <div><span>Item</span><strong>{destination.item_name}</strong></div>
         <div><span>Destination stock</span><strong>{destination.quantity}</strong></div>
         <div><span>Target quantity</span><strong>{target}</strong></div></div>
-      {!sources.length ? <div className="opt-empty" role="status">No other warehouse has this item available to offer.</div> : <form onSubmit={submit} onChange={clearProposal}>
+      {!sources.length ? <div className="opt-empty" role="status">No other warehouse has this item available to offer.</div> : <form onSubmit={submit}>
         <div className="opt-controls">
           <label>Source warehouse<select value={sourceId || sources[0].id} onChange={event => setSourceId(event.target.value)}>
             {sources.map(row => <option key={row.id} value={row.id}>{row.warehouse_id} · {row.item_name}</option>)}
