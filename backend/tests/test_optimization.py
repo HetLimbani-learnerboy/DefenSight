@@ -117,6 +117,9 @@ def test_postgres_recommendation_uses_database_balances_without_mutating_them(
     assert result["recommended_quantity"] == expected_quantity
     assert result["source_remaining"] == source_after
     assert result["destination_after_transfer"] == destination_after
+    assert "transport_capacity" in result["limiting_constraint"]
+    assert f"limited to {expected_quantity} by" in result["reason"]
+    assert session.added[0].after_data == {**result, "projection_only": True}
     assert source.quantity_on_hand == 150
     assert destination.quantity_on_hand == 20
     assert len(session.added) == 1

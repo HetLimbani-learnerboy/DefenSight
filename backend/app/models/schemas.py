@@ -2,7 +2,8 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Literal, Optional
 from uuid import UUID
-from pydantic import BaseModel, Field, field_validator, model_validator
+from math import isfinite
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, ValidationInfo, field_validator, model_validator
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
@@ -69,15 +70,43 @@ class ConsumptionCreate(BaseModel):
     source: str = Field(default="manual", min_length=1, max_length=80)
     notes: Optional[str] = Field(default=None, max_length=1000)
 
-class TransferRequest(BaseModel):
-    item_name: str
-    source_warehouse: str
-    destination_warehouse: str
+class DecisionInput(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, allow_inf_nan=False)
+    item_name: str = Field(min_length=1)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def validate_input(cls, value: object) -> object:
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not accepted.")
+        # FastAPI echoes rejected inputs. NaN and infinity, even inside an invalid
+        # collection, would otherwise make the 422 response itself invalid JSON.
+        if isinstance(value, float) and not isfinite(value):
+            raise ValidationError.from_exception_data(
+                cls.__name__, [{"type": "finite_number", "input": str(value)}]
+            )
+        if isinstance(value, (list, dict)):
+            raise ValidationError.from_exception_data(cls.__name__, [{
+                "type": "value_error", "input": str(value), "ctx": {"error": "Expected a single value."}
+            }])
+        return value
+
+
+class TransferRequest(DecisionInput):
+    source_warehouse: str = Field(min_length=1)
+    destination_warehouse: str = Field(min_length=1)
     source_quantity: int = Field(ge=0)
     destination_quantity: int = Field(ge=0)
     destination_required: int = Field(gt=0)
     minimum_reserve: int = Field(default=0, ge=0)
     transport_capacity: int = Field(default=100, gt=0)
+
+    @field_validator("destination_warehouse")
+    @classmethod
+    def distinct_warehouses(cls, destination: str, info: ValidationInfo) -> str:
+        if destination == info.data.get("source_warehouse"):
+            raise ValueError("Source and destination warehouses must be different.")
+        return destination
 
 class WarehouseCreate(BaseModel):
     code: str = Field(min_length=1, max_length=40)

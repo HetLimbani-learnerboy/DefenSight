@@ -5,14 +5,12 @@ from app.core.security import require_roles
 from app.models.schemas import TransferRequest
 from app.repositories.store import add_audit
 from app.core.config import settings
+from app.services.logic import transfer_recommendation
 
 router = APIRouter(prefix="/optimization", tags=["Resource Optimization"])
 
 @router.post("/recommend")
 def recommend_transfer(payload: TransferRequest, _user=Depends(require_roles("ADMINISTRATOR", "LOGISTICS_OFFICER"))):
-    source_quantity = payload.source_quantity
-    destination_quantity = payload.destination_quantity
-    minimum_reserve = payload.minimum_reserve
     if settings.storage_mode == "postgres":
         from app.db.models import InventoryBalance, InventoryItem, Warehouse, AuditEvent
         from app.db.session import get_session_factory
@@ -45,25 +43,15 @@ def recommend_transfer(payload: TransferRequest, _user=Depends(require_roles("AD
                 raise HTTPException(422, "Both warehouses must have a recorded balance for this item.")
             source_record = _inventory_json(source_balance)
             destination_record = _inventory_json(destination_balance)
-            source_quantity = source_record["quantity"]
-            destination_quantity = destination_record["quantity"]
-            minimum_reserve = int(source_balance.minimum_reserve)
-            transferable = max(0, source_quantity - minimum_reserve)
-            gap = max(0, payload.destination_required - destination_quantity)
-            quantity = min(transferable, gap, payload.transport_capacity)
-            if quantity <= 0:
-                raise HTTPException(422, "No feasible transfer under current stock, reserve and capacity constraints.")
-            result = {
+            recorded = payload.model_copy(update={
                 "item_name": item.name,
                 "source_warehouse": source_warehouse.code,
                 "destination_warehouse": destination_warehouse.code,
-                "recommended_quantity": quantity,
-                "source_remaining": source_quantity - quantity,
-                "destination_after_transfer": destination_quantity + quantity,
-                "limiting_constraint": _limiting_constraint(transferable, gap, payload.transport_capacity),
-                "reason": "Recommendation uses recorded stock and respects source reserve, destination target and transport capacity.",
-                "requires_human_approval": True,
-            }
+                "source_quantity": source_record["quantity"],
+                "destination_quantity": destination_record["quantity"],
+                "minimum_reserve": int(source_balance.minimum_reserve),
+            })
+            result = _recommend(recorded)
             db.add(AuditEvent(
                 actor_id=_user.id if _user else None,
                 action="optimization.recommendation_created",
@@ -74,33 +62,13 @@ def recommend_transfer(payload: TransferRequest, _user=Depends(require_roles("AD
             ))
         return result
 
-    transferable = max(0, source_quantity - minimum_reserve)
-    gap = max(0, payload.destination_required - destination_quantity)
-    quantity = min(transferable, gap, payload.transport_capacity)
-    if quantity <= 0:
-        raise HTTPException(422, "No feasible transfer under the supplied stock, reserve and capacity constraints.")
-    result = {
-        "item_name": payload.item_name,
-        "source_warehouse": payload.source_warehouse,
-        "destination_warehouse": payload.destination_warehouse,
-        "recommended_quantity": quantity,
-        "source_remaining": payload.source_quantity - quantity,
-        "destination_after_transfer": payload.destination_quantity + quantity,
-        "limiting_constraint": _limiting_constraint(transferable, gap, payload.transport_capacity),
-        "reason": "Recommendation respects source reserve, destination demand gap and transport capacity.",
-        "requires_human_approval": True
-    }
+    result = _recommend(payload)
     add_audit("optimization.recommendation_created", "inventory", payload.item_name, str(result), _user.id if _user else None)
     return result
 
 
-def _limiting_constraint(transferable: int, gap: int, capacity: int) -> str:
-    minimum = min(transferable, gap, capacity)
-    limits = []
-    if transferable == minimum:
-        limits.append("source_reserve")
-    if gap == minimum:
-        limits.append("destination_target")
-    if capacity == minimum:
-        limits.append("transport_capacity")
-    return ", ".join(limits)
+def _recommend(payload: TransferRequest):
+    try:
+        return transfer_recommendation(payload)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error

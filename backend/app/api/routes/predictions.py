@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, TypeAdapter, field_validator
+from typing import Annotated
 from uuid import UUID
 from decimal import Decimal
 from datetime import datetime, timezone
@@ -9,6 +10,7 @@ from app.core.config import settings
 from app.db.models import Equipment, InventoryBalance, InventoryItem, MaintenancePrediction, ShortageCalculation, AuditEvent
 from app.db.session import get_session_factory
 from app.core.security import require_roles
+from app.models.schemas import DecisionInput
 from app.services.logic import maintenance_prediction, shortage_prediction
 from app.repositories.store import add_audit, _inventory_json
 
@@ -19,15 +21,28 @@ class MaintenanceInput(BaseModel):
     health_score: float = Field(ge=0, le=100)
     operating_hours: float = Field(ge=0)
 
-class ShortageInput(BaseModel):
-    item_name: str
+_saved_rate = TypeAdapter(Annotated[Decimal, Field(max_digits=14, decimal_places=3)])
+
+
+class ShortageInput(DecisionInput):
     current_stock: int = Field(ge=0)
-    average_daily_use: Decimal = Field(ge=0, max_digits=14, decimal_places=3)
+    average_daily_use: Decimal = Field(ge=0)
     lead_time_days: int = Field(ge=0)
     minimum_stock: int = Field(ge=0)
     incident_id: UUID | None = None
     warehouse_id: UUID | None = None
     item_id: UUID | None = None
+
+    @field_validator("average_daily_use")
+    @classmethod
+    def validate_rate(cls, rate: Decimal) -> Decimal:
+        if settings.storage_mode == "postgres":
+            return _saved_rate.validate_python(rate)
+        # Bound exponents before converting a decimal string to an exact fraction.
+        if rate and not -324 <= rate.adjusted() <= 308:
+            raise ValueError("Daily use is outside the supported numeric range.")
+        return rate or Decimal(0)
+
 
 @router.post("/maintenance")
 def predict_maintenance(payload: MaintenanceInput, _user=Depends(require_roles("ADMINISTRATOR", "MAINTENANCE_OFFICER"))):
@@ -50,7 +65,12 @@ def predict_maintenance(payload: MaintenanceInput, _user=Depends(require_roles("
 
 @router.post("/shortage")
 def predict_shortage(payload: ShortageInput, _user=Depends(require_roles("ADMINISTRATOR", "LOGISTICS_OFFICER"))):
-    result = shortage_prediction(payload.current_stock, payload.average_daily_use, payload.lead_time_days, payload.minimum_stock)
+    try:
+        result = shortage_prediction(
+            payload.current_stock, payload.average_daily_use, payload.lead_time_days, payload.minimum_stock
+        )
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
     if settings.storage_mode != "postgres":
         add_audit("prediction.shortage", "inventory", payload.item_name, str(result), _user.id if _user else None)
     if settings.storage_mode == "postgres":

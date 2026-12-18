@@ -1,0 +1,14 @@
+.needs .panel { margin-bottom: var(--gutter); overflow-wrap: anywhere }
+.needs [aria-label="Saved incident"] {
+  width: 100%;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+.needs .optimization { color-scheme: light; overflow-wrap: anywhere }
+.needs .optimization :is(h1, h2, strong) { color: var(--opt-ink) }
+.needs .opt-controls label { min-width: 0 }
+.needs .panel [role=alert] { color: var(--warning) }

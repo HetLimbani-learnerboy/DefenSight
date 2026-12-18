@@ -197,6 +197,7 @@ export default function IncidentIntelligence({ workspace, review }: { workspace:
           <div className="incident-actions">
             <button className="action" disabled={loading} onClick={() => setEditor({mode:"assess",incident:selected})}>Record assessment</button>
             <Action href={"#inventory?review=" + encodeURIComponent(selected.id)}>Check supplies</Action>
+            <Action primary href={"#predictions?review=" + encodeURIComponent(selected.id)}>Estimate needs</Action>
           </div>
         </> : <p>{loading ? "Loading incidents…" : "Register an incident to start an assessment."}</p>}
       </Panel>
