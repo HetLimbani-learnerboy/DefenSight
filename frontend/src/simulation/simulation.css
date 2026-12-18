@@ -1,0 +1,54 @@
+.sim {height:100dvh; display:grid; grid-template-columns:minmax(0,1fr) 330px; grid-template-rows:auto minmax(0,1fr) auto; background:var(--canvas); overflow:auto}
+.sim header,.sim footer {grid-column:1/-1; display:flex; align-items:center; gap:12px; padding:12px 18px; background:var(--rail)}
+.sim header {justify-content:space-between}
+.sim .sim-stage {position:relative; min-height:0}
+.sim-map {position:absolute; inset:0}
+.sim .sim-home {position:absolute; right:14px; top:14px; background:var(--panel)}
+.sim-route {text-align:center; padding-top:10%}
+.sim-route progress {width:75%; accent-color:var(--accent)}
+.sim aside {padding:22px; background:var(--panel); overflow:auto}
+.sim h1 {font:600 26px var(--heading); margin:8px 0}
+.sim p,.sim small {color:var(--muted); font-size:13px; margin:6px 0 16px}
+.sim label {display:block; margin:10px 0}
+.sim label span {display:flex; justify-content:space-between}
+.sim input[type=range] {display:block; width:100%; margin:0; height:24px; accent-color:var(--accent); cursor:pointer}
+.sim footer div {flex:1; font-size:13px}
+.sim-stats {display:flex; justify-content:space-between; padding:14px 0; border-block:1px solid var(--border); font-size:13px}
+.sim-stats b {display:block; color:var(--accent); font:600 28px var(--heading)}
+.sim-stats div:last-child b {color:var(--warning)}
+.sim-alert {border-left:3px solid var(--warning); padding:12px; background:var(--rail); margin-bottom:12px; font-size:14px}
+@media(max-width:760px){
+  .sim {grid-template-columns:100%; grid-template-rows:auto 42dvh auto auto; font-size:13px}
+  .sim footer {grid-row:3; flex-wrap:wrap; padding:10px; gap:8px}
+  .sim footer div {flex-basis:100%; order:3}
+  .sim footer strong {margin-left:auto}
+  .sim aside {overflow:visible; padding:16px}
+  .sim header {padding:8px; gap:6px}
+  .sim .action {padding:8px}
+}
+.sim .sim-home {display:flex; flex-wrap:wrap; justify-content:end; gap:6px; left:10px; background:none; pointer-events:none}
+.sim-home>* {pointer-events:auto; background:var(--panel); color:var(--ink)}
+.sim .sim-credit {position:absolute; bottom:32px; left:8px; font-size:11px; background:#09121ecf; padding:4px 8px; border-radius:6px}
+.sim aside h2 {font:600 18px var(--heading); margin:20px 0 8px; padding-top:14px; border-top:1px solid var(--border)}
+.sim aside a,.sim-credit a {text-decoration:underline}
+.sim-depots {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sim-depots button {background:var(--rail);color:var(--ink);border:1px solid var(--border);border-radius:10px;text-align:left;padding:9px 6px}
+.sim-depots button[aria-pressed=true] {color:var(--accent);border-color:var(--accent);background:#123341}
+.sim-depots button:disabled {cursor:not-allowed}
+.sim-depots small,.sim aside>small {display:block;margin:2px 0;font-size:12px}
+.sim-tools {display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sim aside .action {padding:8px;font-size:13px}
+.sim aside audio {max-width:100%}
+.sim-snow {pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle,white 1px,transparent 2px) 0 0/47px 61px,radial-gradient(circle,white 1px,transparent 1.5px) 0 0/81px 69px;opacity:.55;animation:simfall 5s linear infinite}
+@keyframes simfall {to {background-position:47px 183px,81px 138px}}
+@media(prefers-reduced-motion:reduce){.sim-snow{animation:none}}
+.sim .crisis-launch {width:100%;justify-content:center;margin:10px 0 16px}
+.sim .crisis .sim-alert {border-color:#ff596a;color:#ffabb4}
+.sim .crisis table {width:100%;font-size:13px;border-collapse:collapse;margin:8px 0}
+.sim .crisis :is(th,td) {padding:6px 2px;border-bottom:1px solid var(--border);text-align:right}
+.sim .crisis :is(th,td):first-child {text-align:left}
+.sim .crisis :is(th,td):last-child {color:var(--accent)}
+.sim .crisis :is(input,select) {width:100%;padding:9px;background:var(--rail);color:var(--ink);border:1px solid var(--border);border-radius:6px}
+.sim .crisis p {white-space:pre-line;overflow-wrap:anywhere}
+.sim .crisis-banner {position:absolute;bottom:70px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:9px 14px;border-radius:8px;color:white;background:#09121ee8;border:1px solid #86e6ff66;pointer-events:none;font-weight:600}
+@media(max-width:760px){.sim .crisis-banner{bottom:56px;padding:5px 8px;font-size:12px}}

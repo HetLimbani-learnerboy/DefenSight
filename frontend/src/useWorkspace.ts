@@ -19,7 +19,7 @@ const sampleIncident: Incident = {
 const kits = (warehouse_id: string, quantity: number, minimum_stock: number): InventoryItem =>
   ({ id: warehouse_id, warehouse_id, item_name: "Medical Kit", quantity, minimum_stock });
 
-const sample: Resources = {
+export const sample: Resources = {
   incidents: [sampleIncident],
   inventory: [kits("WH-A", 20, 50), kits("WH-B", 150, 40), kits("WH-C", 90, 30)],
   equipment: [
