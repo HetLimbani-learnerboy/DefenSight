@@ -70,7 +70,7 @@ export default function Dashboard({ workspace }: { workspace: Workspace }) {
     </div>
     <div className="columns">
       <Panel title="Incident area">
-        {priority ? <IncidentArea incident={priority} demo={demo}/> :
+        {priority ? <IncidentArea incident={priority} demo={demo && priority.id === "INC-018"}/> :
           <p>{incidents ? "No incidents awaiting assessment." : unknown}</p>}
       </Panel>
       <Panel title="Priority review">
@@ -81,7 +81,7 @@ export default function Dashboard({ workspace }: { workspace: Workspace }) {
           <h3>{priority.title}</h3>
           <p>{priority.description || priority.category}</p>
         </> : <p>{incidents ? "No pending reviews." : unknown}</p>}
-        {demo ? <>
+        {demo && priority?.id === "INC-018" ? <>
           <Row label="WH-A · Medical kits" detail="20 available · 50 minimum"><b className="amber">Low stock</b></Row>
           <Row label="Transfer" detail="Awaiting review">No plan</Row>
         </> : <Row label="Medical kit inventory" detail="Across all warehouses">

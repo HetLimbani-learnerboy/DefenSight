@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
-import type { Incident, InventoryItem } from "./types";
+import type { AssessmentInput, Incident, IncidentInput, InventoryItem } from "./types";
 
 type Resources = { [K in "incidents" | "inventory" | "summary" | "audit" | "equipment"]:
   Awaited<ReturnType<typeof api[K]>> };
 type Snapshot = Partial<Resources>;
 
 const sampleIncident: Incident = {
+  history: [
+    {kind:"registration", timestamp:"2026-12-18T08:00:00+05:30", assessment_status:"unassessed", note:"Incident registered"},
+    {kind:"assessment", timestamp:"2026-12-18T08:30:00+05:30", assessment_status:"under_review", note:"Shelter access reported disrupted. Confirm the revised delivery time."}
+  ],
+  revision: 1,
   id: "INC-018", title: "Cold wave at North shelter", category: "Winter relief",
   severity: "high", assessment_status: "under_review", latitude: 30.32, longitude: 78.03,
   description: "Deliveries to the shelter are delayed. Check whether supplies will last until resupply."
@@ -27,6 +32,7 @@ const sample: Resources = {
 };
 
 export function useWorkspace() {
+  const [scenario, setScenario] = useState<Resources>(sample);
   const [revision, setRevision] = useState(0);
   const [data, setData] = useState<Snapshot>({});
   const [failed, setFailed] = useState<string[]>([]);
@@ -59,7 +65,35 @@ export function useWorkspace() {
 
   const offline = !loading && Object.keys(data).length === 0;
   const demo = useSample || offline;
-  return { data: demo ? sample : data, loading, updated, failed, demo, offline,
+  function publish(item: Incident, action: string) {
+    const upsert = (rows: Incident[] = []) => [item, ...rows.filter(row => row.id !== item.id)];
+    if (demo) {
+      const event = {action, entity_id:item.id, timestamp:new Date().toISOString()};
+      setScenario(previous => ({...previous, incidents:upsert(previous.incidents), audit:[...previous.audit, event]}));
+    }
+    else {
+      setData(previous => ({...previous, incidents:upsert(previous.incidents)}));
+      setRevision(value => value + 1);
+    }
+    return item;
+  }
+  async function register(input: IncidentInput) {
+    const item: Incident = demo ? {
+      ...input, id:crypto.randomUUID(),
+      history:[{kind:"registration", timestamp:new Date().toISOString(),
+        assessment_status:input.assessment_status, note:"Incident registered"}]
+    } : await api.createIncident(input);
+    return publish(item, "Incident registered");
+  }
+  async function assess(current: Incident, input: AssessmentInput) {
+    const item: Incident = demo ? {
+      ...current, revision:input.revision + 1, assessment_status:input.assessment_status,
+      history:[...(current.history ?? []), {kind:"assessment", timestamp:new Date().toISOString(),
+        assessment_status:input.assessment_status, note:input.note}]
+    } : await api.assess(current.id, input);
+    return publish(item, "Assessment " + input.assessment_status.replace("_"," "));
+  }
+  return { data: demo ? scenario : data, loading, updated, failed, demo, offline, register, assess,
     toggleSample: () => setUseSample(value => !value),
     refresh: () => setRevision(value => value + 1) };
 }

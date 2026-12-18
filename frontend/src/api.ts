@@ -1,6 +1,6 @@
-import type { Equipment, Incident, InventoryItem, Summary } from "./types";
+import type { AssessmentInput, Equipment, Incident, IncidentInput, InventoryItem, Summary } from "./types";
 
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+const API = import.meta.env.VITE_API_BASE_URL ?? "";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API}${path}`, {
@@ -10,7 +10,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new Error(body.detail ?? `Request failed (${response.status})`);
+    throw new Error(typeof body.detail === "string" ? body.detail : `Request failed (${response.status})`);
   }
   return response.json() as Promise<T>;
 }
@@ -18,8 +18,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   summary: () => request<Summary>("/api/reports/summary"),
   incidents: () => request<Incident[]>("/api/incidents"),
-  createIncident: (data: Omit<Incident, "id">) =>
+  createIncident: (data: IncidentInput) =>
     request<Incident>("/api/incidents", { method: "POST", body: JSON.stringify(data) }),
+  assess: (id: string, data: AssessmentInput) =>
+    request<Incident>(`/api/incidents/${encodeURIComponent(id)}/assessments`, {
+      method: "POST", body: JSON.stringify(data)
+    }),
   equipment: () => request<Equipment[]>("/api/equipment"),
   createEquipment: (data: Omit<Equipment, "id">) =>
     request<Equipment>("/api/equipment", { method: "POST", body: JSON.stringify(data) }),

@@ -73,7 +73,7 @@ npm install
 cp .env.example .env
 npm run dev
 ```
-Open the Vite URL printed in the terminal. The frontend expects the backend at `http://localhost:8000`.
+Open the Vite URL printed in the terminal. Vite forwards `/api/` requests to `http://127.0.0.1:8000`. Leave `VITE_API_BASE_URL` unset to use this proxy.
 
 ### 3D India map
 The frontend opens on the winter relief dashboard. Use **Try sample** for the fictional shelter scenario. If all API reads fail on startup, the dashboard labels the offline sample automatically. Refresh to reconnect. API mode displays stock below warehouse minimums. Only the sample includes the three-day demand projection.
@@ -82,7 +82,10 @@ Choose **Incident intelligence** for the interactive Cesium globe centered on In
 
 Cesium ion is optional. Add a Cesium ion access token to `frontend/.env` as `VITE_CESIUM_ION_TOKEN` to enable the World Terrain and OSM 3D Buildings layer controls. Without a token, the map remains usable with an ellipsoid globe and OpenStreetMap imagery. Never commit a real token.
 
-The incident timeline and affected-area overlays are explicitly labelled demonstrations: the incident API currently provides no event timestamps or verified geographic boundaries. Warehouse and infrastructure layers remain unavailable until coordinate data sources are added.
+### Incident registration and review
+Use **Register incident** to enter decimal coordinates or **Use coordinates** to prefill the map center. Select an incident from the register or a marker. **Record assessment** saves a manual finding and sets the status to under review or verified. Replay the timeline to inspect earlier findings without changing the current status. Older records may have no history. Area overlays remain illustrative.
+
+The API accepts `POST /api/incidents/{incident_id}/assessments` with `assessment_status`, `note` and the latest `revision` (default 0). An outdated revision returns 409. Refresh the record and review intervening changes before saving again. Local API data lasts until the backend restarts. Sample mode is isolated and clears on browser reload. Authentication and reviewer permissions are still pending, so use fictional data only.
 
 ## 3. AWS setup
 
@@ -147,7 +150,7 @@ Interactive API documentation is available at `/docs`.
 5. Connect Cognito authentication and enforce authorization in backend routes.
 6. Add S3 presigned upload/download flows.
 7. Replace demo prediction logic with a trained and evaluated model.
-8. Add Cesium terrain/building layers and incident timeline.
+8. Validate optional Cesium layers and incident history in the deployment environment.
 9. Add QR scanning and PDF report generation.
 
 ## Security and scope

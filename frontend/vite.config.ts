@@ -7,6 +7,9 @@ const cesiumSource = "node_modules/cesium/Build/Cesium";
 const cesiumBaseUrl = "cesiumStatic";
 
 export default defineConfig({
+  server: {
+    proxy: { "/api/": "http://127.0.0.1:8000" },
+  },
   plugins: [
     react(),
 

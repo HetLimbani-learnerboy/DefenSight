@@ -1,5 +1,9 @@
 from datetime import datetime, timezone
 from uuid import uuid4
+from threading import Lock
+from botocore.exceptions import ClientError
+
+_assessment_lock = Lock()
 from app.core.config import settings
 from app.core.aws import dynamodb_table
 
@@ -34,6 +38,35 @@ def create_record(collection, data):
     else:
         _table(collection).put_item(Item=item)
     return item
+
+def append_assessment(incident_id, event, revision):
+    """Compare and append so concurrent reviews cannot silently replace each other."""
+    status = event["assessment_status"]
+    if settings.storage_mode != "aws":
+        with _assessment_lock:
+            item = get_record("incidents", incident_id)
+            if not item or item.get("revision", 0) != revision:
+                return None
+            item.update(assessment_status=status, revision=revision + 1,
+                        history=[*item.get("history", []), event])
+            return item.copy()
+    try:
+        result = _table("incidents").update_item(
+            Key={"id": incident_id},
+            UpdateExpression="SET assessment_status=:s, revision=:next, #h=list_append(if_not_exists(#h,:empty),:events)",
+            ConditionExpression="attribute_exists(id) AND " + (
+                "attribute_not_exists(revision)" if revision == 0 else "revision=:rev"
+            ),
+            ExpressionAttributeNames={"#h": "history"},
+            ExpressionAttributeValues={":s": status, ":next": revision + 1, ":empty": [],
+                                       ":events": [event], **({":rev": revision} if revision else {})},
+            ReturnValues="ALL_NEW",
+        )
+        return result["Attributes"]
+    except ClientError as error:
+        if error.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return None
+        raise
 
 def add_audit(action, entity_type, entity_id, details=""):
     event = {

@@ -14,6 +14,11 @@ class IncidentCreate(BaseModel):
     severity: Literal["low", "medium", "high", "critical"] = "medium"
     assessment_status: Literal["unassessed", "under_review", "verified"] = "unassessed"
 
+class AssessmentCreate(BaseModel):
+    assessment_status: Literal["under_review", "verified"]
+    note: str = Field(min_length=1, max_length=1000, pattern=r"\S")
+    revision: int = Field(ge=0)
+
 class EquipmentCreate(BaseModel):
     name: str
     category: str
