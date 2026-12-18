@@ -24,17 +24,17 @@ Show WH-A, daily use 10 and delivery time 3. Submit once.
 
 ### 1:30–2:10 · Compare two loads
 
-Preview capacity 45, then 60. Pause at each gap.
+Select WH-B. Choose Get recommendation at capacity 45, then repeat at 60. Pause at each gap.
 
 “Warehouse B has 150 kits and wants to retain 40. The vehicle can carry 45. That would leave B with 105 and bring A to 65. We’re still short by 15. What if we can secure space for 60? Now B would retain 90 and A would reach 80. The gap closes.”
 
-Set reserve to 150 and preview again.
+Point to the recorded reserve.
 
 “If B needs all its stock, there’s no feasible transfer.”
 
 ### 2:10–2:35 · Check activity and evidence
 
-Open View recent activity, then Inventory.
+Choose View activity, then open Inventory.
 
 “This feed shows recent activity across the workspace. Our local simulation creates no audit entry. Look at the recorded balances. A still has 20 kits and B still has 150. We’ve compared options without moving stock.”
 
