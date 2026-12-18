@@ -12,8 +12,6 @@ import {
   Maximize,
   Minus,
   Mountain,
-  Pause,
-  Play,
   Plus,
   RotateCcw,
   Search,
@@ -48,6 +46,8 @@ type Props = {
   incidents: Incident[];
   reviewId?: string | null;
   sample?: boolean;
+  onSelect: (id: string) => void;
+  onLocate: (latitude: number, longitude: number) => void;
   apiError?: string;
   onRefresh: () => void;
 };
@@ -90,12 +90,6 @@ const SEVERITY_LABELS: Record<Severity, string> = {
   medium: "Medium",
   low: "Low",
 };
-const DEMO_TIMELINE = [
-  { label: "Initial observation", assessment: "Unassessed (sample)" },
-  { label: "Sample review", assessment: "Under review (sample)" },
-  { label: "Assessment checkpoint", assessment: "Verified (sample)" },
-  { label: "Demo closeout", assessment: "Closed (sample)" },
-];
 
 function isValidIncident(incident: Incident): boolean {
   return (
@@ -162,7 +156,9 @@ function formatCoordinates(latitude: number, longitude: number): string {
   return `${Math.abs(latitude).toFixed(3)}°${latitude < 0 ? "S" : "N"} · ${Math.abs(longitude).toFixed(3)}°${longitude < 0 ? "W" : "E"}`;
 }
 
-export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, sample }: Props) {
+export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, sample, onSelect, onLocate }: Props) {
+  const selectRef = useRef(onSelect);
+  selectRef.current = onSelect;
   const workspace = useRef<HTMLDivElement>(null);
   const mapContainer = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Viewer | null>(null);
@@ -171,8 +167,6 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
   const buildingsRef = useRef<Cesium3DTileset | null>(null);
   const incidentsRef = useRef<Incident[]>([]);
   const selectedIdRef = useRef<string | null>(null);
-  const timelinePlayingRef = useRef(false);
-  const timelineStepRef = useRef(0);
   const lastGeocodeRequestRef = useRef(0);
 
   const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(null);
@@ -202,8 +196,6 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
   const [terrainStatus, setTerrainStatus] = useState("Off");
   const [buildingsStatus, setBuildingsStatus] = useState("Off");
   const [layerError, setLayerError] = useState("");
-  const [timelineStep, setTimelineStep] = useState(0);
-  const [timelinePlaying, setTimelinePlaying] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
   const ionToken = import.meta.env.VITE_CESIUM_ION_TOKEN?.trim() ?? "";
@@ -223,8 +215,6 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
 
   incidentsRef.current = validIncidents;
   selectedIdRef.current = selectedIncidentId;
-  timelinePlayingRef.current = timelinePlaying;
-  timelineStepRef.current = timelineStep;
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -297,17 +287,10 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
         }
 
         setSelectedIncidentId(incident.id);
+        selectRef.current(incident.id);
         const entity = incidentSource.entities.getById(incident.id);
         if (entity) viewer.selectedEntity = entity;
-        viewer.camera.flyTo({
-          destination: Cartesian3.fromDegrees(
-            incident.longitude,
-            incident.latitude,
-            380_000,
-          ),
-          orientation: { heading: 0, pitch: -Math.PI / 4, roll: 0 },
-          duration: 1.8,
-        });
+        // The shared selection effect centers the camera for both map and list navigation.
       },
       ScreenSpaceEventType.LEFT_CLICK,
     );
@@ -365,11 +348,7 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
         point: {
           pixelSize: new CallbackProperty(() => {
             const isSelected = selectedIdRef.current === incident.id;
-            const baseSize = isSelected ? 16 : 11;
-            if (!timelinePlayingRef.current) return baseSize;
-            const pulse =
-              (Math.sin(Date.now() / 260 + timelineStepRef.current) + 1) * 2;
-            return baseSize + pulse;
+            return isSelected ? 16 : 11;
           }, false),
           color,
           outlineColor: Color.WHITE,
@@ -423,6 +402,7 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
     const target = validIncidents.find(item => item.id === reviewId);
     if (!target || !viewer || viewer.isDestroyed() || focused.current === reviewId) return;
     focused.current = reviewId;
+    viewer.camera.cancelFlight();
     setSelectedIncidentId(reviewId);
     viewer.selectedEntity = incidentSourceRef.current?.entities.getById(reviewId);
     viewer.camera.setView({
@@ -598,13 +578,6 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
     };
   }, [searchText]);
 
-  useEffect(() => {
-    if (!timelinePlaying) return;
-    const timer = window.setInterval(() => {
-      setTimelineStep((current) => (current + 1) % DEMO_TIMELINE.length);
-    }, 1_400);
-    return () => window.clearInterval(timer);
-  }, [timelinePlaying]);
 
   function setLayer<K extends keyof Layers>(key: K, enabled: boolean) {
     setLayers((current) => ({ ...current, [key]: enabled }));
@@ -646,6 +619,19 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
     viewer.selectedEntity = undefined;
     setSearchText(location.name.split(",")[0]);
     setSearchResults([]);
+  }
+
+  function useMapCenter() {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    const center = new Cartesian2(viewer.canvas.clientWidth / 2, viewer.canvas.clientHeight / 2);
+    const point = viewer.camera.pickEllipsoid(center);
+    if (!point) {
+      setLayerError("Center the map over land before choosing coordinates.");
+      return;
+    }
+    const position = viewer.scene.globe.ellipsoid.cartesianToCartographic(point);
+    onLocate(position.latitude * 180 / Math.PI, position.longitude * 180 / Math.PI);
   }
 
   function zoom(direction: "in" | "out") {
@@ -746,7 +732,7 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
       <header className="map-topbar">
         <div className="map-title">
           <span className="eyebrow">DEFENSIGHT · GEOSPATIAL</span>
-          <h1>India incident map</h1>
+          <h2>India incident map</h2>
           <span className="map-live-status"><i /> {sample ? "FICTIONAL SAMPLE" : "LIVE MAP VIEW"}</span>
         </div>
 
@@ -794,6 +780,11 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
         </div>
 
         <div className="map-header-actions">
+          {!fullscreen && <button className="map-action-button locate-report"
+            onClick={useMapCenter}
+            title="Register at map center" aria-label="Register at map center">
+            <LocateFixed size={16}/><span>Use coordinates</span>
+          </button>}
           <button className="map-action-button" onClick={onRefresh} title="Refresh incident data">
             <Activity size={15} />
             <span>Refresh</span>
@@ -1032,51 +1023,6 @@ export default function IncidentMap({ incidents, apiError, onRefresh, reviewId, 
         © OpenStreetMap contributors · Search by Nominatim
       </div>
 
-      <section className="map-timeline" aria-label="Sample incident timeline">
-        <div className="timeline-title">
-          <div>
-            <span className="eyebrow">DEMO PLAYBACK</span>
-            <strong>Incident timeline</strong>
-          </div>
-          <span className="simulation-badge">SIMULATION ONLY</span>
-        </div>
-        <button
-          className="timeline-play"
-          onClick={() => setTimelinePlaying((current) => !current)}
-          aria-label={timelinePlaying ? "Pause sample timeline" : "Play sample timeline"}
-        >
-          {timelinePlaying ? <Pause size={16} /> : <Play size={16} />}
-        </button>
-        <div className="timeline-track-wrap">
-          <input
-            type="range"
-            min="0"
-            max={DEMO_TIMELINE.length - 1}
-            step="1"
-            value={timelineStep}
-            onChange={(event) => setTimelineStep(Number(event.target.value))}
-            aria-label="Sample timeline position"
-          />
-          <div className="timeline-labels">
-            {DEMO_TIMELINE.map((step, index) => (
-              <button
-                key={step.label}
-                className={index === timelineStep ? "active" : ""}
-                onClick={() => setTimelineStep(index)}
-              >
-                <i />
-                <span>{step.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="timeline-current">
-          <span>T+{String(timelineStep * 30).padStart(2, "0")}m</span>
-          <strong>{DEMO_TIMELINE[timelineStep].label}</strong>
-          <small>Sample status: {DEMO_TIMELINE[timelineStep].assessment}</small>
-          <small>Illustrative sequence · not historical incident data</small>
-        </div>
-      </section>
 
       {invalidIncidentCount > 0 && (
         <div className="invalid-coordinate-note">

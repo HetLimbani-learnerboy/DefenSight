@@ -1,8 +1,22 @@
+export type AssessmentEvent = {
+  kind: "registration" | "assessment";
+  timestamp: string;
+  assessment_status: "unassessed" | "under_review" | "verified";
+  note: string;
+};
 export type Incident = {
+  history?: AssessmentEvent[];
+  revision?: number;
   id: string; title: string; category: string; description: string;
   latitude: number; longitude: number;
   severity: "low" | "medium" | "high" | "critical";
   assessment_status: "unassessed" | "under_review" | "verified";
+};
+export type IncidentInput = Omit<Incident, "id" | "history" | "revision">;
+export type AssessmentInput = {
+  assessment_status: "under_review" | "verified";
+  note: string;
+  revision: number;
 };
 export type Equipment = {
   id: string; name: string; category: string; warehouse_id: string;

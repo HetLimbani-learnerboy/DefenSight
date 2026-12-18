@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Activity, FileText, LayoutDashboard, Map, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
 import { useWorkspace } from "./useWorkspace";
 import Dashboard, { ActivityList } from "./Dashboard";
 import { Action, PageHeading, Panel, Row } from "./components/ui";
 
-const IncidentMap = lazy(() => import("./components/IncidentMap"));
+import IncidentIntelligence from "./IncidentIntelligence";
 const modules = [
   ["dashboard", "Dashboard", "Dashboard", LayoutDashboard],
   ["incidents", "Incident intelligence", "Incidents", Map],
@@ -53,15 +53,9 @@ export default function App() {
   }, []);
   useEffect(() => { document.title = label + " | DefenSight"; }, [label]);
 
-  const map = page === "incidents";
   return <div className="shell">
     <Sidebar page={page}/>
-    <main ref={main} tabIndex={-1} className={map ? "map-main" : "workspace"}>
-      {map ? <Suspense fallback={<p role="status">Loading incident map…</p>}>
-        <IncidentMap incidents={data.incidents ?? []} onRefresh={refresh}
-          reviewId={review} sample={demo}
-          apiError={!demo && failed.includes("incidents") ? "Incident data unavailable" : ""}/>
-      </Suspense> : <>
+    <main ref={main} tabIndex={-1} className="workspace">
         <header className="workspace-bar">
           <span>Winter relief &nbsp; / &nbsp; <b>{label}</b></span>
           <div className="tools">
@@ -76,7 +70,8 @@ export default function App() {
           {offline ? <p className="notice">API unavailable. Showing the fictional winter relief scenario. Refresh to reconnect.</p>
             : !demo && failed.length > 0 && <p className="notice">Could not refresh {failed.join(", ")}. Previous values may be stale.</p>}
         </div>
-        {page === "dashboard" ? <Dashboard workspace={workspace}/> : <>
+        {page === "dashboard" ? <Dashboard workspace={workspace}/> :
+          page === "incidents" ? <IncidentIntelligence workspace={workspace} review={review}/> : <>
           <PageHeading title={label}><Action href="#dashboard">Dashboard</Action></PageHeading>
           {page === "inventory" ? <div className="columns">
             <Panel title="Warehouse stock">{data.inventory?.length ? data.inventory.map(item =>
@@ -92,7 +87,6 @@ export default function App() {
         </>}
         <footer className="workspace-footer">{demo ? "Fictional incident and inventory data" :
           updated ? "Last complete refresh · " + updated : "Demonstration environment"}</footer>
-      </>}
     </main>
   </div>;
 }

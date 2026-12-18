@@ -7,7 +7,7 @@
 .map-title,.map-search-wrap,.map-header-actions{pointer-events:auto}
 .map-title{min-width:205px;padding:12px 14px;background:#0b1725e8;border:1px solid #304257;border-radius:11px;box-shadow:0 12px 28px #02070c55}
 .map-title .eyebrow{display:block;color:#78bdb5;font-size:9px}
-.map-title h1{margin:5px 0 8px;color:#f1f5fa;font:600 18px 'Space Grotesk'}
+.map-title h2{margin:5px 0 8px;color:#f1f5fa;font:600 18px 'Space Grotesk'}
 .map-live-status{display:flex;align-items:center;gap:6px;color:#a3b4c6;font-size:9px;letter-spacing:1px}
 .map-live-status i,.region-status-dot{width:7px;height:7px;border-radius:50%;background:#48d597;box-shadow:0 0 9px #48d59788}
 .map-search-wrap{position:absolute;top:5px;left:50%;width:min(440px,40vw);transform:translateX(-50%)}
@@ -98,53 +98,31 @@
 .map-bottom-left>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .map-bottom-left .status-dot{width:6px;height:6px;margin:0}
 .map-attribution{position:absolute;z-index:3;right:16px;bottom:126px;padding:5px 7px;border-radius:4px;background:#0b1725cc;color:#c2d0db;font-size:8px}
-.map-timeline{position:absolute;z-index:4;right:304px;bottom:16px;left:302px;display:flex;align-items:center;gap:13px;min-height:103px;padding:13px 15px;border:1px solid #34495e;border-radius:12px;background:#0b1725f0;box-shadow:0 13px 35px #02070c88;backdrop-filter:blur(16px)}
-.timeline-title{display:flex;min-width:128px;flex-direction:column;gap:8px}
-.timeline-title .eyebrow{font-size:8px;color:#80bcb8}
-.timeline-title strong{display:block;margin-top:3px;color:#e4ebf1;font:600 12px 'Space Grotesk'}
-.simulation-badge{align-self:flex-start;padding:4px 6px;border:1px solid #775f3c;border-radius:10px;background:#382e1f;color:#edca85;font-size:7px;letter-spacing:.6px}
-.timeline-play{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;border:1px solid #367067;border-radius:50%;background:#173e38;color:#9ce9d9;cursor:pointer}
-.timeline-play:hover{background:#20584f}
-.timeline-track-wrap{flex:1;min-width:100px}
-.timeline-track-wrap input{display:block;width:100%;height:4px;margin:8px 0 10px;accent-color:#70d5c6;cursor:pointer}
-.timeline-labels{display:flex;justify-content:space-between;gap:8px}
-.timeline-labels button{position:relative;display:flex;max-width:25%;flex-direction:column;align-items:flex-start;gap:6px;padding:0;border:0;background:transparent;color:#768ba0;text-align:left;font:8px 'DM Sans';cursor:pointer}
-.timeline-labels button i{width:6px;height:6px;border-radius:50%;background:#46596c}
-.timeline-labels button.active{color:#bceee4}
-.timeline-labels button.active i{background:#6dd2c1;box-shadow:0 0 8px #6dd2c199}
-.timeline-current{display:flex;min-width:125px;flex-direction:column;gap:4px;padding-left:12px;border-left:1px solid #2b3d51}
-.timeline-current span{color:#7bd9ca;font:600 10px 'Space Grotesk'}
-.timeline-current strong{color:#d6e1ea;font-size:9px}
-.timeline-current small{color:#798ea3;font-size:7px;line-height:1.35}
 .invalid-coordinate-note{position:absolute;z-index:3;left:302px;bottom:121px;display:flex;align-items:center;gap:6px;color:#ffcf91;font-size:8px;text-shadow:0 1px 3px #000}
 .spin{animation:map-spin .9s linear infinite}
 @keyframes map-spin{to{transform:rotate(360deg)}}
 @media(max-width:1200px){
   .map-panel{width:245px}
   .map-controls{right:275px}
-  .map-timeline{right:275px;left:275px}
   .map-bottom-left{left:275px}
   .invalid-coordinate-note{left:275px}
 }
 @media(max-width:900px){
   .map-title{min-width:175px}
-  .map-title h1{font-size:15px}
+  .map-title h2{font-size:15px}
   .map-search-wrap{width:min(360px,38vw)}
   .map-panel{width:225px;padding:13px 12px}
   .map-layer-panel{left:10px}
   .map-details-panel{right:10px}
   .map-controls{right:244px}
-  .map-timeline{right:244px;left:244px;padding:10px}
   .map-bottom-left{left:244px;gap:8px}
-  .timeline-current{min-width:100px}
-  .timeline-title{min-width:108px}
 }
 @media(max-width:720px){
   .map-workspace{min-height:560px}
   .map-topbar{top:8px;left:8px;right:8px;align-items:flex-start;gap:7px}
   .map-title{min-width:0;padding:9px}
   .map-title .eyebrow{font-size:7px}
-  .map-title h1{font-size:12px;margin:4px 0}
+  .map-title h2{font-size:12px;margin:4px 0}
   .map-live-status{font-size:7px}
   .map-search-wrap{top:74px;left:8px;width:calc(100% - 16px);transform:none}
   .map-search{height:40px}
@@ -175,16 +153,6 @@
   .map-zoom-controls button,.map-control-button{width:32px;height:32px}
   .map-bottom-left{left:8px;bottom:116px;gap:7px;padding:6px 8px;font-size:7px}
   .map-attribution{right:8px;bottom:116px;font-size:7px}
-  .map-timeline{right:8px;bottom:8px;left:8px;min-height:100px;gap:8px;padding:9px}
-  .timeline-title{min-width:82px;gap:5px}
-  .timeline-title strong{font-size:9px}
-  .simulation-badge{font-size:6px}
-  .timeline-play{width:29px;height:29px;flex-basis:29px}
-  .timeline-labels button{font-size:6px}
-  .timeline-labels button:nth-child(2),.timeline-labels button:nth-child(3){display:none}
-  .timeline-current{min-width:82px;padding-left:8px}
-  .timeline-current strong{font-size:7px}
-  .timeline-current small{font-size:6px}
   .map-error-banner{top:121px;max-width:calc(100% - 16px);font-size:9px}
   .invalid-coordinate-note{left:8px;bottom:108px;font-size:7px}
 }

@@ -1,0 +1,66 @@
+.incident-page .columns { margin-top: 16px }
+.incident-page .panel { overflow-wrap: anywhere }
+.incident-page h3 { margin-top: 8px }
+.incident-picker, .incident-dialog label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+.incident-picker select, .incident-dialog :is(input,textarea,select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--rail);
+  color: var(--ink);
+  font: 15px/1.5 "DM Sans", "Segoe UI", sans-serif;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+.incident-dialog { width: min(500px,94vw); max-height: 92dvh; background: var(--panel); color: var(--ink); padding: 22px; border-radius: var(--radius); border: 1px solid var(--border) }
+.incident-dialog::backdrop { background: #020812cf }
+.incident-dialog small, .incident-dialog h3 { margin-bottom: 16px }
+.incident-dialog textarea { resize: vertical }
+.field-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.incident-actions, .playback { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.incident-page .incident-area { display: flex; flex-direction: column; padding: 12px; gap: 10px }
+.incident-area > small { padding: 0 4px }
+.map-frame { flex: 1; min-height: 390px; position: relative; container-type: inline-size }
+.map-frame .map-workspace:not(.is-fullscreen) {
+  position: absolute; inset: 0; min-height: 0; border-radius: 10px;
+}
+.map-frame .map-workspace:not(.is-fullscreen) :is(.map-title,.map-panel,.map-bottom-left,.map-header-actions button[title="Refresh incident data"]) { display: none }
+.map-frame .map-workspace:not(.is-fullscreen) .map-topbar { inset: 10px 10px auto; gap: 8px }
+.map-frame .map-workspace:not(.is-fullscreen) .map-search-wrap { position: static; transform: none; min-width: 0; flex: 1 }
+.map-frame .map-workspace:not(.is-fullscreen) .map-search { height: 44px }
+.map-frame .map-workspace:not(.is-fullscreen) .map-action-button { min-width: 44px; min-height: 44px }
+.map-frame .map-workspace:not(.is-fullscreen) .map-controls { right: 10px; bottom: 50px }
+.map-frame .map-workspace:not(.is-fullscreen) .map-attribution { bottom: 26px; right: 10px }
+.map-frame .map-workspace:not(.is-fullscreen) .search-results { width: min(100%,410px); max-height: 210px }
+.map-frame .map-title h2 { margin: 4px 0; font-size: 16px }
+.map-frame .map-workspace.is-fullscreen .map-controls { bottom: 50px }
+.map-frame .map-workspace.is-fullscreen .map-bottom-left { bottom: 28px }
+.map-frame .map-workspace.is-fullscreen .map-attribution { bottom: 26px }
+.map-frame .map-workspace.is-fullscreen .map-panel { bottom: 70px }
+@container (max-width: 505px) {
+  .map-frame .map-workspace:not(.is-fullscreen) .locate-report { width: 44px; padding: 0 }
+  .map-frame .map-workspace:not(.is-fullscreen) .locate-report span { display: none }
+}
+.playback input { flex: 1; min-width: 60px; accent-color: var(--accent); height: 44px }
+.event-detail { border-left: 3px solid var(--accent); padding: 8px 14px; margin: 12px 0; background: var(--rail) }
+.event-detail p { margin-bottom: 0; white-space: pre-wrap }
+.event-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 8px; margin: 0; padding: 0; max-height: 235px; overflow: auto }
+.event-list button { font: inherit; text-align: left; color: var(--ink); background: transparent; border: 1px solid var(--divider); border-radius: 8px; width: 100%; padding: 10px }
+.event-list button[aria-current], .event-list button:hover { border-color: var(--accent); color: var(--accent); background: #133343 }
+.event-list time { display: block; font-size: 12px; color: var(--muted) }
+@media(max-width: 760px) {
+  .incident-area { order: 2 }
+  .map-frame .map-workspace.is-fullscreen .map-controls { bottom: calc(31% + 82px) }
+  .map-frame { min-height: 340px }
+  .incident-dialog { padding: 14px }
+  .incident-page .incident-actions .action { flex: auto }
+}
