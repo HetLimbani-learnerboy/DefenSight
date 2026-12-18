@@ -1,10 +1,12 @@
 # DefenSight | Four-person sprint
 
+**Stage 1 is active. Stage 2 is locked.** Finish the entire current sprint below before anyone begins the [Winter Hacks improvement plan](WINTER-FINAL.md). Use the updated individual prompts even if your part is already merged. Early finishers verify Stage 1 and stop. A time slot, individual sign-off or merged component alone never unlocks improvements.
+
 Deliver one working path from a saved incident to a shortage estimate, a proposed transfer and an activity entry. Use the [worked example](PRODUCT-FLOW.md#worked-acceptance-test). Approval and stock movement are outside this sprint.
 
 ## Start independently
 
-Use the merged PR #3 commit `bbbca2b` or a descendant as the common baseline. Each person copies their entire linked prompt into Codex in their own checkout. The prompts also work before this plan merges. Keep each review limited to the assigned paths.
+Use a clean personal checkout containing the latest fetched `origin/main` and these planning files. Preserve in-progress work. Each person copies their entire linked prompt into Codex. Read the [release gate and schedule](WINTER-FINAL.md) first. Keep each review limited to the assigned paths.
 
 | Person | Copy-ready prompt | Estimated share |
 | --- | --- | ---: |

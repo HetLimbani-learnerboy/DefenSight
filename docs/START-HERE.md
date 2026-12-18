@@ -12,6 +12,7 @@
 | What does each module do today? | [Implementation map](#implementation-map) |
 | What should the six screens look like? | [Design system and 12 screen previews](DESIGN.md) and [offline interactive prototype](wireframes.html) |
 | What was proposed and why? | [Product flow, priorities, acceptance case and demo timing](PRODUCT-FLOW.md) |
+| Where does DefenSight fall short, and how will we verify the fixes? | [Jury review and Stage 2 solutions](PROJECT-REVIEW.md) |
 | What requests can I send? | [API examples](API-EXAMPLES.md), [FastAPI routes](../backend/app/api/routes/) and [request models](../backend/app/models/schemas.py) |
 | Where are demo inputs? | [API fixtures](../sample-data/) and [browser sample](../frontend/src/useWorkspace.ts) |
 | What should an agent check? | [Contributor and agent guide](../AGENTS.md) |
@@ -21,6 +22,12 @@
 Treat this guide as the current implementation summary. The product plan captures the original scope. The standalone HTML prototype uses separate, temporary data and includes screens ahead of implementation. Open it locally in a browser. GitHub displays the source.
 
 ## Implementation map
+
+The simulation opens in Satellite mode. Globe.tsx requests World Terrain (ion asset 1) and Sentinel-2 (3954) independently with the configured token. NASA Blue Marble provides lower-resolution imagery when Sentinel-2 is unavailable. Check the source label after loading.
+
+See [Simulation integrations](SIMULATION.md) for two-depot routing, weather, map layers, exercise presets and the local AWS SAM check. The optional cloud controls are restricted to localhost.
+
+**3D supply simulation** · Open `#simulation` from the sidebar. The lazy-loaded Cesium view in `frontend/src/simulation/` uses fictional WH-B and North shelter data, illustrative geography and constant daily consumption. It works independently of API inventory and never saves a shipment. Play or scrub through three days at 10 kits/day with capacity 45. Expect 60 needed, 10 needed before arrival, 15 total gap and 35 left after filling backorders. Raise capacity to 60 to remove the reserve gap while retaining the early warning. Run `node --test src/simulation/forecast.test.mjs` from frontend with Node 24.
 
 | Destination | Implemented | Remaining work | Code |
 | --- | --- | --- | --- |
@@ -60,3 +67,6 @@ The next handoff is a dedicated Predictions flow into transfer review. Reuse the
 Integration detail for the sprint team: the inventory comparison groups rows by item and warehouse. The team contract uses a single inventory row ID. The seeded case has one matching row per warehouse. If there are multiple batches, resolve the eligible row explicitly before passing a destination ID. Do not submit a second shortage request just to navigate, since each POST writes an audit entry.
 
 The longer-term ideas include delay comparisons, notifications, shift handovers, weather inputs, QR records, maintenance forecasts, imagery review, AI summaries, conversational lookup, offline use and warehouse visualization. These are proposals. The demo prioritizes one complete workflow and transparent calculations. AWS deployment, identity enforcement and model evaluation still need independent verification.
+The localhost simulation model selector in Services.tsx appears after Check SAM build. Switching clears the old draft. Only Bedrock briefing invokes a model.
+
+See [Crisis drill](SIMULATION.md#crisis-drill) for the simulation approval flow, convoy timeline and Bedrock comparison.
