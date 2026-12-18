@@ -274,6 +274,8 @@ def _event_audit(session, record, event_type, action, actor_id, note=None, data=
     session.add(AuditEvent(actor_id=actor_id, action=action, entity_type="transfer", entity_id=str(record.id),
                            incident_id=record.incident_id, warehouse_id=record.destination_warehouse_id,
                            after_data={"status": record.status, **event_data, **({"note": note} if note else {})}))
+    # Populate the database-generated event timestamp before serialization.
+    session.flush()
 
 
 def transfer_json(record: TransferRequestRecord):
@@ -283,11 +285,11 @@ def transfer_json(record: TransferRequestRecord):
             "approved_by": str(record.approved_by) if record.approved_by else None,
             "rejection_reason": record.rejection_reason, "created_at": record.created_at.isoformat() if record.created_at else None,
             "lines": [{"id": str(line.id), "source_warehouse_id": str(line.source_warehouse_id), "item_id": str(line.item_id),
-                       "requested_quantity": str(line.requested_quantity), "proposed_quantity": str(line.proposed_quantity),
+                       "requested_quantity": str(line.requested_quantity), "proposed_quantity": format(line.proposed_quantity, ".3f"),
                        "approved_quantity": str(line.approved_quantity) if line.approved_quantity is not None else None,
                        "dispatched_quantity": str(line.dispatched_quantity or 0),
                        "received_quantity": str(sum((Decimal(receipt.received_quantity) for receipt in line.receipts), Decimal(0))),
-                       "damaged_quantity": str(sum((Decimal(receipt.damaged_quantity) for receipt in line.receipts), Decimal(0))),
+                       "damaged_quantity": format(sum((Decimal(receipt.damaged_quantity) for receipt in line.receipts), Decimal(0)), ".3f"),
                        "in_transit_quantity": str(max(Decimal(0), Decimal(line.dispatched_quantity or 0) - sum((Decimal(receipt.received_quantity) for receipt in line.receipts), Decimal(0)))),
                        "receipts": [{"id": str(receipt.id), "received_quantity": str(receipt.received_quantity),
                                      "damaged_quantity": str(receipt.damaged_quantity),

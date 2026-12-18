@@ -60,3 +60,9 @@ The next handoff is a dedicated Predictions flow into transfer review. Reuse the
 Integration detail for the sprint team: the inventory comparison groups rows by item and warehouse. The team contract uses a single inventory row ID. The seeded case has one matching row per warehouse. If there are multiple batches, resolve the eligible row explicitly before passing a destination ID. Do not submit a second shortage request just to navigate, since each POST writes an audit entry.
 
 The longer-term ideas include delay comparisons, notifications, shift handovers, weather inputs, QR records, maintenance forecasts, imagery review, AI summaries, conversational lookup, offline use and warehouse visualization. These are proposals. The demo prioritizes one complete workflow and transparent calculations. AWS deployment, identity enforcement and model evaluation still need independent verification.
+
+## Verifying Stage 1
+
+Run the production build and inventory tests from frontend with Node 24. Run `node src/needs/smoke.cjs` with Playwright available, CHROME_PATH pointing to Chrome and TEST_PYTHON pointing to the backend virtual environment. The suite starts a memory API. It checks that editing capacity discards late success responses and changing the source discards late failures. It also checks the 45 and 60 kit proposals, infeasible reserve, audit counts and unchanged balances.
+
+Run `python -m pytest -q` from backend with STORAGE_MODE=memory. For all three PostgreSQL checks, set TEST_DATABASE_URL to a disposable PostGIS database with "test" in its name and DATABASE_URL to a different database URL for the isolation check. Never use shared records as test fixtures. The transfer service flushes new events before reading their timestamps. In the partial receipt example, 45 delivered kits include 5 damaged kits. The destination goes from 20 to 60 usable kits and stays at 60 after rejection of another request.
