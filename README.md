@@ -1,5 +1,7 @@
 # DefenSight
 
+**[Start here — current features, code map and walkthrough](docs/START-HERE.md)** · [Contributor and agent guide](AGENTS.md) · [API examples](docs/API-EXAMPLES.md)
+
 [Interactive wireframes](docs/wireframes.html) · [Design system and screen gallery](docs/DESIGN.md)
 
 [Winter Hacks product scope, feature evaluation and UX flow](docs/PRODUCT-FLOW.md)
@@ -33,12 +35,10 @@ DefenSight/
 ```
 
 ## 1. Prerequisites
-- Node.js 20+
+- Node.js 24 recommended for the app and built-in inventory test runner
 - Python 3.11+
 - Git
-- AWS CLI v2
-- AWS SAM CLI
-- Docker (recommended for SAM local testing)
+- AWS CLI v2 and AWS SAM CLI for deployment only. Docker is useful for SAM testing.
 
 ## 2. Run locally
 
@@ -51,27 +51,19 @@ source .venv/bin/activate
 # Windows PowerShell:
 # .venv\Scripts\Activate.ps1
 
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn app.main:app --reload --port 8000
+python -m pip install -r requirements-dev.txt
+python -c "from app.core.config import settings; settings.storage_mode='memory'; import app.seed, uvicorn; uvicorn.run('app.main:app', host='127.0.0.1', port=8000)"
 ```
 API docs: http://localhost:8000/docs
 
-The default local mode uses in-memory sample data, so no AWS account is required to start.
-
-To load the included fictional sample records, open a second backend terminal (with the virtual environment active):
-```bash
-python -m app.seed
-```
-Run this once per fresh backend session when using in-memory storage; the in-memory data resets when the backend restarts.
+This command loads the fictional fixtures inside the server process. No AWS account is needed. Restarting resets in-memory records. Running the seed module in another terminal cannot populate an already running in-memory API. For an empty development server with automatic reload, run `python -m uvicorn app.main:app --reload --port 8000` with memory storage.
 
 ### Frontend
 In another terminal:
 ```bash
 cd frontend
-npm install
-cp .env.example .env
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 Open the Vite URL printed in the terminal. Vite forwards `/api/` requests to `http://127.0.0.1:8000`. Leave `VITE_API_BASE_URL` unset to use this proxy.
 
@@ -132,6 +124,7 @@ The repository layer is intentionally small and easy to extend. The sample code 
 | GET | `/health` | Health check |
 | GET/POST | `/api/incidents` | List/create incidents |
 | GET | `/api/incidents/{id}` | Incident details |
+| POST | `/api/incidents/{id}/assessments` | Append a timestamped manual finding with a revision check |
 | GET/POST | `/api/equipment` | List/register equipment |
 | GET/POST | `/api/inventory` | List/create inventory stock |
 | POST | `/api/predictions/maintenance` | Demo maintenance risk prediction |

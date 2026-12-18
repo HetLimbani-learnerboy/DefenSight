@@ -1,5 +1,7 @@
 # DefenSight design system and information architecture · v1
 
+> Design reference. [Start here](START-HERE.md) tracks the running application. The prototype and its review scenarios include future work.
+
 [Open the interactive wireframes](wireframes.html) in a browser. The file runs offline. Start with **Review incident** and follow the cyan actions. Use **Reset scenario** to discard changes. The PNGs below show each screen before recording a plan.
 
 ## Navigation and content ownership

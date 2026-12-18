@@ -1,5 +1,7 @@
 # DefenSight | Winter Hacks product flow
 
+> Historical planning baseline. See [Start here](START-HERE.md) for current implementation status, test steps and merged work. The table below describes the original starter.
+
 Proposed team baseline for December 17–20, 2026. DefenSight is the repository name for the DefenceSphere AI concept. This is a source review at 4a32dd7. Runtime behavior and AWS deployment remain unverified.
 
 ## The decision we help someone make

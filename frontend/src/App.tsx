@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Activity, FileText, LayoutDashboard, Map, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
 import { useWorkspace } from "./useWorkspace";
 import Dashboard, { ActivityList } from "./Dashboard";
-import { Action, PageHeading, Panel, Row } from "./components/ui";
+import { Action, PageHeading, Panel } from "./components/ui";
+import Inventory from "./inventory";
 
 import IncidentIntelligence from "./IncidentIntelligence";
 const modules = [
@@ -71,18 +72,10 @@ export default function App() {
             : !demo && failed.length > 0 && <p className="notice">Could not refresh {failed.join(", ")}. Previous values may be stale.</p>}
         </div>
         {page === "dashboard" ? <Dashboard workspace={workspace}/> :
-          page === "incidents" ? <IncidentIntelligence workspace={workspace} review={review}/> : <>
+          page === "incidents" ? <IncidentIntelligence workspace={workspace} review={review}/> :
+          page === "inventory" ? <Inventory key={String(demo) + review} workspace={workspace} review={review}/> : <>
           <PageHeading title={label}><Action href="#dashboard">Dashboard</Action></PageHeading>
-          {page === "inventory" ? <div className="columns">
-            <Panel title="Warehouse stock">{data.inventory?.length ? data.inventory.map(item =>
-              <Row key={item.id} label={item.item_name} detail={item.warehouse_id}>
-                {item.quantity} on hand · {item.minimum_stock} minimum
-              </Row>) : data.inventory ? "No stock records" : "Stock unavailable"}</Panel>
-            <Panel title="Equipment">{data.equipment?.length ? data.equipment.map(item =>
-              <Row key={item.id} label={item.name} detail={item.warehouse_id}>
-                {item.health_score}% · {item.condition}
-              </Row>) : data.equipment ? "No equipment records" : "Equipment unavailable"}</Panel>
-          </div> : page === "reports" ? <Panel title="Activity"><ActivityList events={data.audit}/></Panel>
+          {page === "reports" ? <Panel title="Activity"><ActivityList events={data.audit}/></Panel>
             : <Panel title="In development"><p>This module is not available yet.</p></Panel>}
         </>}
         <footer className="workspace-footer">{demo ? "Fictional incident and inventory data" :

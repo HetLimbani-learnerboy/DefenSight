@@ -3,6 +3,7 @@ import StatCard from "./components/StatCard";
 import type { Incident } from "./types";
 import type { Workspace } from "./useWorkspace";
 import shelter from "./shelter.svg";
+import { balances, inventoryDate } from "./inventory/stock";
 
 const ranks = {critical: 4, high: 3, medium: 2, low: 1};
 
@@ -39,14 +40,14 @@ export default function Dashboard({ workspace }: { workspace: Workspace }) {
   const open = incidents?.filter(item => item.assessment_status !== "verified")
     .sort((a,b) => ranks[b.severity] - ranks[a.severity]);
   const priority = open?.[0];
-  const kits = inventory?.filter(item => item.item_name.toLowerCase() === "medical kit");
-  const total = kits?.reduce((sum, item) => sum + item.quantity, 0);
-  const warehouses = new Set(kits?.map(item => item.warehouse_id)).size;
-  const below = kits?.filter(item => item.quantity < item.minimum_stock);
+  const kits = inventory && balances(inventory, "medical kit", inventoryDate());
+  const total = kits?.reduce((sum, item) => sum + item.usable, 0);
+  const warehouses = kits?.length;
+  const below = kits?.filter(item => item.usable < item.minimum);
   // Only the winter fixture has a known demand rate and delivery time.
   const gap = kits?.reduce((sum, item) => {
-    const demand = demo && item.warehouse_id === "WH-A" ? 3 * 10 : 0;
-    return sum + Math.max(0, item.minimum_stock + demand - item.quantity);
+    const demand = demo && item.warehouse === "WH-A" ? 3 * 10 : 0;
+    return sum + Math.max(0, item.minimum + demand - item.usable);
   }, 0);
   const unknown = loading ? "Loading…" : "Unavailable";
   const review = priority ? <Action primary href={reviewLink(priority)}>Review incident</Action> :
@@ -87,7 +88,7 @@ export default function Dashboard({ workspace }: { workspace: Workspace }) {
         </> : <Row label="Medical kit inventory" detail="Across all warehouses">
           {below ? below.length + " below minimum" : unknown}
         </Row>}
-        <Action href="#inventory">Check inventory</Action>
+        <Action href={priority ? "#inventory?review=" + encodeURIComponent(priority.id) : "#inventory"}>Check inventory</Action>
       </Panel>
     </div>
     <Panel title="Latest activity">

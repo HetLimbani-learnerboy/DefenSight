@@ -1,0 +1,60 @@
+# DefenSight | Start here
+
+**Current scope** · Winter Hacks, December 2026. DefenSight is the repository name for the original DefenceSphere AI idea. The demo helps a fictional winter relief shelter check whether supplies can last through a delivery delay. It uses public geography and synthetic records. No operational data belongs in this workspace.
+
+## Find the right reference
+
+| Question | Reference |
+| --- | --- |
+| How do I run it? | [Local setup](../README.md#2-run-locally) and the walkthrough below |
+| What does each module do today? | [Implementation map](#implementation-map) |
+| What should the six screens look like? | [Design system and 12 screen previews](DESIGN.md) and [offline interactive prototype](wireframes.html) |
+| What was proposed and why? | [Product flow, priorities, acceptance case and demo timing](PRODUCT-FLOW.md) |
+| What requests can I send? | [API examples](API-EXAMPLES.md), [FastAPI routes](../backend/app/api/routes/) and [request models](../backend/app/models/schemas.py) |
+| Where are demo inputs? | [API fixtures](../sample-data/) and [browser sample](../frontend/src/useWorkspace.ts) |
+| What should an agent check? | [Contributor and agent guide](../AGENTS.md) |
+| Who owns the next sprint? | [Team plan and individual prompts](TEAM-PLAN.md) for [Rohan](prompts/Rohan.md), [Het](prompts/Het.md), [Anuj](prompts/Anuj.md) and [Harsh](prompts/Harsh.md) |
+| What does the event require? | [Official Winter Hacks brief](https://www.wemakedevs.org/aws/winter) |
+
+Treat this guide as the current implementation summary. The product plan captures the original scope. The standalone HTML prototype uses separate, temporary data and includes screens ahead of implementation. Open it locally in a browser. GitHub displays the source.
+
+## Implementation map
+
+| Destination | Implemented | Remaining work | Code |
+| --- | --- | --- | --- |
+| Dashboard | API reads, fictional sample fallback, priority incident, kit totals, activity | Live push updates and incident-specific needs | [Dashboard](../frontend/src/Dashboard.tsx), [shell](../frontend/src/App.tsx), [shared components](../frontend/src/components/ui.tsx) |
+| Incident intelligence | Cesium, search, marker and register selection, coordinate entry, registration, manual review, revision checks, replay | Full incident editing, attachments, verified geographic boundaries and access control | [Screen](../frontend/src/IncidentIntelligence.tsx), [map](../frontend/src/components/IncidentMap.tsx), [API](../backend/app/api/routes/incidents.py) |
+| Equipment & inventory | Item and warehouse filters, comparison, available stock, reserves, deficit, expiry exclusions, equipment lookup and profile, shortage dialog | Stock and equipment entry through UI, QR transactions, maintenance history, batch movement | [Screen](../frontend/src/inventory/index.tsx), [balance rules](../frontend/src/inventory/stock.ts), [tests](../frontend/src/inventory/stock.test.mjs) |
+| Predictions | Inventory dialog calls shortage API. Maintenance score API uses a heuristic. | Dedicated page, comparisons and validated ML models | [Prediction endpoints](../backend/app/api/routes/predictions.py), [calculations](../backend/app/services/logic.py) |
+| Resource optimization | Single-source recommendation API and prototype | Application screen, saved proposals, approval, receipt and atomic transfers | [Recommendation API](../backend/app/api/routes/optimization.py) |
+| Reports & audit | General activity feed and summary counts | Incident-linked recommendation history, handover, filters and exports | [ActivityList](../frontend/src/Dashboard.tsx), [store](../backend/app/repositories/store.py) |
+
+## Five-minute walkthrough
+
+1. Start the [seeded API and Vite](../README.md#2-run-locally). Open [Dashboard](http://127.0.0.1:5173/#dashboard). Check the header for the data source. **Try sample** switches to a separate browser-only shelter scenario. **Use API** returns to server records.
+2. Open [Incident intelligence](http://127.0.0.1:5173/#incidents). Register a fictional incident or use the map center. Save an assessment under review, then a verified finding. Reload in API mode. The timeline should show registration and both findings. Replay leaves the current decision intact. Older seed records have no registration history.
+3. Choose **Check supplies**. The incident title and return link come from the review ID in the URL. Choose the receiving warehouse yourself. This selection is temporary and does not establish a database relationship.
+4. In [Equipment & inventory](http://127.0.0.1:5173/#inventory), select Medical Kit and WH-A. Expect 20 usable, 50 minimum, 30 short and 170 spare elsewhere. Select WH-B to see the other warehouses provide 60 spare. Check WH-C for the empty equipment state. Return to WH-A and open the generator profile. The browser sample and API fixtures use different equipment.
+5. Select **Estimate shortage**. Enter 10 units per day and 3 days. The target is 80 including reserve, leaving 60 short. Change to 1 day and calculate again for 40 short. In API mode each explicit calculation writes one general audit event. Check [Reports](http://127.0.0.1:5173/#reports). Neither mode moves stock.
+
+### Inventory decisions
+
+- Combine rows by warehouse ID and trimmed, case-insensitive item name. Assume one common unit per item. Sum eligible quantities and use the largest reported minimum once per warehouse and item. This is a demo assumption pending a warehouse-level reserve model.
+- An expiry date is usable through that day in India. Missing dates count as undated. Exclude earlier dates and malformed nonempty dates from usable units. Show the next valid expiry. The seed quantities above assume dates before July 2027. Browser fixtures have no expiry.
+- Spare stock sums each other warehouse's positive excess over its reserve. Current deficit is the gap to today's minimum. Projected shortage also includes expected use before delivery. Whole-unit inputs avoid fractional rounding in the current API.
+- Dashboard kit totals and inventory share the same client calculation. The backend summary counts raw low-stock rows separately. It does not aggregate batches or validate expiry.
+- Equipment health is a recorded score. It does not estimate failure probability. Equipment counts never increase consumable stock.
+
+## Decisions and delivery history
+
+| Milestone | Evidence |
+| --- | --- |
+| Winter relief scope, shared shell and six-screen prototype | [Merged PR #2](https://github.com/HetLimbani-learnerboy/DefenSight/pull/2) · 713d083 |
+| Incident Intelligence, manual assessments and timeline | [Merged PR #3](https://github.com/HetLimbani-learnerboy/DefenSight/pull/3) · bbbca2b |
+| Inventory and shortage estimate | Implemented on Rohan after syncing bbbca2b. Update this row after merge. |
+
+The next handoff is a dedicated Predictions flow into transfer review. Reuse the selected incident, warehouse, item, daily use and delay. Pass the **target of 80**, not the shortage of 60, to the recommendation API. For capacity 45, project 15 still missing. Keep actual balances unchanged.
+
+Integration detail for the sprint team: the inventory comparison groups rows by item and warehouse. The team contract uses a single inventory row ID. The seeded case has one matching row per warehouse. If there are multiple batches, resolve the eligible row explicitly before passing a destination ID. Do not submit a second shortage request just to navigate, since each POST writes an audit entry.
+
+The longer-term ideas include delay comparisons, notifications, shift handovers, weather inputs, QR records, maintenance forecasts, imagery review, AI summaries, conversational lookup, offline use and warehouse visualization. These are proposals. The demo prioritizes one complete workflow and transparent calculations. AWS deployment, identity enforcement and model evaluation still need independent verification.
