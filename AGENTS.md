@@ -1,5 +1,7 @@
 # DefenSight contributor guide
 
+Start with the [project overview](docs/PROJECT-OVERVIEW.md) for the original idea, product decisions, feature scope and illustrated user journey.
+
 Read [Start here](docs/START-HERE.md) for current features, implementation files and the local walkthrough. [Design](docs/DESIGN.md) describes intended interactions. [Product flow](docs/PRODUCT-FLOW.md) is the planning baseline. Check the code if a document appears stale.
 
 ## Working on Rohan

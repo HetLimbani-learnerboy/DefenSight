@@ -1,5 +1,7 @@
 # DefenSight | Start here
 
+**New to the project?** Read the [standalone project overview](PROJECT-OVERVIEW.md) first. It explains the original problem, solution, design changes, user journey and calculations without requiring the code.
+
 **Current scope** · Winter Hacks, December 2026. DefenSight is the repository name for the original DefenceSphere AI idea. The demo helps a fictional winter relief shelter check whether supplies can last through a delivery delay. It uses public geography and synthetic records. No operational data belongs in this workspace.
 
 ## Find the right reference
