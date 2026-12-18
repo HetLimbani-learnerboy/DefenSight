@@ -1,3 +1,4 @@
+import { localIdentity } from "./localIdentity";
 import type { AssessmentInput, Equipment, Incident, IncidentInput, InventoryItem, Summary } from "./types";
 
 const API = import.meta.env.VITE_API_BASE_URL ?? "";
@@ -6,7 +7,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API}${path}`, {
     signal: AbortSignal.timeout(10000),
     ...init,
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) }
+    headers: { "Content-Type": "application/json", ...localIdentity(path), ...(init?.headers ?? {}) }
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
