@@ -9,11 +9,11 @@ const rows = [
 
 function Preview() {
   const [result, setResult] = useState<{ target: number; shortage: number } | null>(null);
-  return <NeedsForm rows={rows} result={result} onChange={() => setResult(null)}
+  return <NeedsForm rows={new URLSearchParams(location.search).has("empty") ? [] : rows} result={result} onChange={() => setResult(null)}
     onEstimate={(id, usage, days) => {
       const row = rows.find(item => item.id === id);
       if (!row) return;
-      const target = row.reserve + usage * days;
+      const target = row.reserve + Math.ceil(usage * days);
       setResult({ target, shortage: Math.max(0, target - row.stock) });
     }}
   />;
