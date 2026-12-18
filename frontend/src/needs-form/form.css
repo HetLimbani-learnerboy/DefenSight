@@ -1,0 +1,52 @@
+.needs-form > form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.needs-form label {
+  min-width: 0;
+  color: var(--muted, #a1b6cb);
+}
+
+.needs-form :is(input, select, button) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px solid var(--border, #476178);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--canvas, #09121e);
+  color: var(--ink, #edf5ff);
+}
+
+.needs-form button {
+  background: var(--accent, #5cdeee);
+  color: var(--canvas, #09121e);
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.needs-form :focus-visible {
+  outline: 3px solid var(--warning, #ffca72);
+  outline-offset: 3px;
+}
+
+.needs-form-result {
+  overflow-wrap: anywhere;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--divider, #293d51);
+  border-radius: 8px;
+  color: var(--ink, #edf5ff);
+  background: var(--canvas, #09121e);
+}
+
+.needs-form-covered { color: var(--success, #70e2b1) }
+.needs-form-short { color: var(--warning, #ffca72) }
+.needs-form [role=alert] { color: var(--critical, #ff9097) }
