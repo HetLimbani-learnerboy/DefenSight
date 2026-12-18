@@ -1,69 +1,533 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DefenSight • Winter relief prototype</title>
 <style>
-:root{color-scheme:dark;--bg:#09121e;--panel:#101f30;--edge:#293d51;--text:#edf5ff;--muted:#a1b6cb;--accent:#5cdeee;--warn:#ffca72;--ok:#70e2b1;--risk:#ff9097}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "DM Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-aside{position:fixed;inset:0 auto 0 0;width:232px;background:#0c1826;border-right:1px solid var(--edge);padding:24px 16px;display:flex;flex-direction:column;overflow:auto}
-.brand{font:bold 23px "Space Grotesk","Segoe UI",sans-serif;display:flex;align-items:center;gap:10px;padding:0 8px 40px}
-.brand svg{width:32px;color:var(--accent)}small,label{display:block;font-size:13px;color:var(--muted)}.cap{font:600 11px/1.6 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
-nav a,.row,.head,header,footer{display:flex;align-items:center;gap:12px}nav a{padding:13px 12px;margin:5px 0;color:var(--muted);border-radius:8px;text-decoration:none;font-weight:600;font-size:13px}nav svg,.brand svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}nav svg{width:20px}nav a[aria-current],nav a:hover{color:var(--accent);background:#133343}
-aside footer{margin-top:auto;padding:24px 8px 0}main{margin-left:232px;padding:0 clamp(20px,3vw,52px) 40px;max-width:1610px}
-header,.head,.row,footer{justify-content:space-between;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid var(--edge);color:var(--muted);font-size:13px}.head{margin:26px 0 20px}
-h1:focus{outline:none}h1,h2,p{margin:0}h1{font:600 clamp(26px,2.5vw,36px)/1.3 "Space Grotesk","Segoe UI",sans-serif;letter-spacing:-1px}h2{font-size:17px;font-weight:600}p{color:var(--muted);margin:6px 0 14px}button,.btn,select,input{border:1px solid #476178;background:#172c40;color:var(--text);border-radius:8px;min-height:44px;padding:10px 15px;line-height:1.5;font-family:inherit;font-weight:600;font-size:14px}
-button,.btn,select{cursor:pointer}.btn{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}.primary{background:var(--accent);color:#052330;border-color:transparent}button:hover,.btn:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
-.grid,.stats{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}.stats{grid-template-columns:repeat(4,1fr)}
-article{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:20px;min-width:0}.stats strong{display:block;margin:4px 0;font-size:30px;line-height:1.3;letter-spacing:-1px}.cyan{color:var(--accent)}.amber{color:var(--warn)}.green{color:var(--ok)}.red{color:var(--risk)}
-.row{border-top:1px solid var(--edge);padding:15px 0}.row:first-child{border:0;padding-top:0}.row:last-child{padding-bottom:0}.actions{display:flex;gap:10px;flex-wrap:wrap}.map{position:relative;background:#102938;overflow:hidden;border-radius:9px}.map svg{display:block;width:100%;height:auto}.map small{position:absolute;bottom:8px;left:10px;background:#09121ed9;padding:4px 8px;border-radius:4px}
-.bar{height:9px;background:#263d51;border-radius:8px;margin:8px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor;border-radius:8px}
-.notice{padding:15px;border-left:3px solid currentColor;background:#ffffff06;margin:16px 0}.big{font-size:42px;font-weight:600;letter-spacing:-1px}
-label{margin:14px 0}select,input{display:block;width:100%;margin-top:6px}dialog{width:min(460px,94vw);background:var(--panel);border:1px solid var(--edge);border-radius:16px;color:inherit;padding:24px}dialog::backdrop{background:#030912cf}footer{margin-top:24px;color:var(--muted);font-size:13px}#mobile{display:none}
-@media(max-width:1100px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){aside{position:static;width:auto;padding:14px 16px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.brand{font-size:18px;padding:0;gap:4px}.brand svg{width:23px}nav,aside footer,aside>.cap{display:none}#mobile{display:block;width:48%;margin:0;padding:6px}main{margin:0;padding:0 14px 24px}.stats,.grid{gap:10px}article{padding:14px}.stats strong{font-size:24px}header{gap:5px}.head{margin:18px 0}.map small{position:static;display:block}.grid.inc article:first-child{order:2}.row{gap:6px}.stats article{padding:12px}.stats small{font-size:12px}}
-@media print{aside,button,.btn,#mobile{display:none}main{margin:0}article{break-inside:avoid}body{print-color-adjust:exact}}
+    :root {
+        color-scheme: dark;
+        --bg: #09121e;
+        --panel: #101f30;
+        --edge: #293d51;
+        --text: #edf5ff;
+        --muted: #a1b6cb;
+        --accent: #5cdeee;
+        --warn: #ffca72;
+        --ok: #70e2b1;
+        --risk: #ff9097
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 "DM Sans", "Segoe UI", sans-serif;
+        font-variant-numeric: tabular-nums
+    }
+
+    aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 232px;
+        background: #0c1826;
+        border-right: 1px solid var(--edge);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        overflow: auto
+    }
+
+    .brand {
+        font: bold 23px "Space Grotesk", "Segoe UI", sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 8px 40px
+    }
+
+    .brand svg {
+        width: 32px;
+        color: var(--accent)
+    }
+
+    small,
+    label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted)
+    }
+
+    .cap {
+        font: 600 11px/1.6 Consolas, monospace;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+    nav a,
+    .row,
+    .head,
+    header,
+    footer {
+        display: flex;
+        align-items: center;
+        gap: 12px
+    }
+
+    nav a {
+        padding: 13px 12px;
+        margin: 5px 0;
+        color: var(--muted);
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px
+    }
+
+    nav svg,
+    .brand svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linejoin: round;
+        stroke-linecap: round
+    }
+
+    nav svg {
+        width: 20px
+    }
+
+    nav a[aria-current],
+    nav a:hover {
+        color: var(--accent);
+        background: #133343
+    }
+
+    aside footer {
+        margin-top: auto;
+        padding: 24px 8px 0
+    }
+
+    main {
+        margin-left: 232px;
+        padding: 0 clamp(20px, 3vw, 52px) 40px;
+        max-width: 1610px
+    }
+
+    header,
+    .head,
+    .row,
+    footer {
+        justify-content: space-between;
+        flex-wrap: wrap
+    }
+
+    header {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--edge);
+        color: var(--muted);
+        font-size: 13px
+    }
+
+    .head {
+        margin: 26px 0 20px
+    }
+
+    h1:focus {
+        outline: none
+    }
+
+    h1,
+    h2,
+    p {
+        margin: 0
+    }
+
+    h1 {
+        font: 600 clamp(26px, 2.5vw, 36px)/1.3 "Space Grotesk", "Segoe UI", sans-serif;
+        letter-spacing: -1px
+    }
+
+    h2 {
+        font-size: 17px;
+        font-weight: 600
+    }
+
+    p {
+        color: var(--muted);
+        margin: 6px 0 14px
+    }
+
+    button,
+    .btn,
+    select,
+    input {
+        border: 1px solid #476178;
+        background: #172c40;
+        color: var(--text);
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 10px 15px;
+        line-height: 1.5;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 14px
+    }
+
+    button,
+    .btn,
+    select {
+        cursor: pointer
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        justify-content: center
+    }
+
+    .primary {
+        background: var(--accent);
+        color: #052330;
+        border-color: transparent
+    }
+
+    button:hover,
+    .btn:hover {
+        filter: brightness(1.15)
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--warn);
+        outline-offset: 3px
+    }
+
+    .grid,
+    .stats {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 16px;
+        grid-template-columns: minmax(0, 1.55fr) minmax(310px, 1fr)
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr)
+    }
+
+    article {
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        padding: 20px;
+        min-width: 0
+    }
+
+    .stats strong {
+        display: block;
+        margin: 4px 0;
+        font-size: 30px;
+        line-height: 1.3;
+        letter-spacing: -1px
+    }
+
+    .cyan {
+        color: var(--accent)
+    }
+
+    .amber {
+        color: var(--warn)
+    }
+
+    .green {
+        color: var(--ok)
+    }
+
+    .red {
+        color: var(--risk)
+    }
+
+    .row {
+        border-top: 1px solid var(--edge);
+        padding: 15px 0
+    }
+
+    .row:first-child {
+        border: 0;
+        padding-top: 0
+    }
+
+    .row:last-child {
+        padding-bottom: 0
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    .map {
+        position: relative;
+        background: #102938;
+        overflow: hidden;
+        border-radius: 9px
+    }
+
+    .map svg {
+        display: block;
+        width: 100%;
+        height: auto
+    }
+
+    .map small {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        background: #09121ed9;
+        padding: 4px 8px;
+        border-radius: 4px
+    }
+
+    .bar {
+        height: 9px;
+        background: #263d51;
+        border-radius: 8px;
+        margin: 8px 0 18px;
+        overflow: hidden
+    }
+
+    .bar i {
+        display: block;
+        height: 100%;
+        background: currentColor;
+        border-radius: 8px
+    }
+
+    .notice {
+        padding: 15px;
+        border-left: 3px solid currentColor;
+        background: #ffffff06;
+        margin: 16px 0
+    }
+
+    .big {
+        font-size: 42px;
+        font-weight: 600;
+        letter-spacing: -1px
+    }
+
+    label {
+        margin: 14px 0
+    }
+
+    select,
+    input {
+        display: block;
+        width: 100%;
+        margin-top: 6px
+    }
+
+    dialog {
+        width: min(460px, 94vw);
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        color: inherit;
+        padding: 24px
+    }
+
+    dialog::backdrop {
+        background: #030912cf
+    }
+
+    footer {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 13px
+    }
+
+    #mobile {
+        display: none
+    }
+
+    @media(max-width:1100px) {
+        .grid {
+            grid-template-columns: 1fr
+        }
+
+        .stats {
+            grid-template-columns: 1fr 1fr
+        }
+    }
+
+    @media(max-width:760px) {
+        aside {
+            position: static;
+            width: auto;
+            padding: 14px 16px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px
+        }
+
+        .brand {
+            font-size: 18px;
+            padding: 0;
+            gap: 4px
+        }
+
+        .brand svg {
+            width: 23px
+        }
+
+        nav,
+        aside footer,
+        aside>.cap {
+            display: none
+        }
+
+        #mobile {
+            display: block;
+            width: 48%;
+            margin: 0;
+            padding: 6px
+        }
+
+        main {
+            margin: 0;
+            padding: 0 14px 24px
+        }
+
+        .stats,
+        .grid {
+            gap: 10px
+        }
+
+        article {
+            padding: 14px
+        }
+
+        .stats strong {
+            font-size: 24px
+        }
+
+        header {
+            gap: 5px
+        }
+
+        .head {
+            margin: 18px 0
+        }
+
+        .map small {
+            position: static;
+            display: block
+        }
+
+        .grid.inc article:first-child {
+            order: 2
+        }
+
+        .row {
+            gap: 6px
+        }
+
+        .stats article {
+            padding: 12px
+        }
+
+        .stats small {
+            font-size: 12px
+        }
+    }
+
+    @media print {
+
+        aside,
+        button,
+        .btn,
+        #mobile {
+            display: none
+        }
+
+        main {
+            margin: 0
+        }
+
+        article {
+            break-inside: avoid
+        }
+
+        body {
+            print-color-adjust: exact
+        }
+    }
 </style>
-<aside><div class="brand"><svg viewBox="0 0 32 34"><path d="M16 2 29 7V16Q28 26 16 32Q4 26 3 16V7Z M8 16 16 10 24 16 16 22Z"/><circle cx="16" cy="16" r="2"/></svg>DefenSight</div><div class="cap">Workspace</div><nav></nav><select id="mobile" aria-label="Module"></select><footer><div><b>Winter relief</b><small>Fictional scenario</small></div></footer></aside>
-<main><header><span>Winter relief &nbsp; / &nbsp; <b id="crumb"></b></span><span class="cap cyan">● &nbsp; Prototype · Sample data</span></header><div id="view"></div><footer><span id="counter"></span><button onclick="location.reload()">Reset scenario</button></footer></main>
+<aside>
+    <div class="brand"><svg viewBox="0 0 32 34">
+            <path d="M16 2 29 7V16Q28 26 16 32Q4 26 3 16V7Z M8 16 16 10 24 16 16 22Z" />
+            <circle cx="16" cy="16" r="2" />
+        </svg>DefenSight</div>
+    <div class="cap">Workspace</div>
+    <nav></nav><select id="mobile" aria-label="Module"></select>
+    <footer>
+        <div><b>Winter relief</b><small>Fictional scenario</small></div>
+    </footer>
+</aside>
+<main>
+    <header><span>Winter relief &nbsp; / &nbsp; <b id="crumb"></b></span><span class="cap cyan">● &nbsp; Prototype ·
+            Sample data</span></header>
+    <div id="view"></div>
+    <footer><span id="counter"></span><button onclick="location.reload()">Reset scenario</button></footer>
+</main>
 <dialog id="modal"></dialog>
 <script>
-const $=s=>document.querySelector(s), names=['Dashboard','Incident intelligence','Equipment & inventory','Predictions','Resource optimization','Reports & audit'], ids=['dashboard','incidents','inventory','predictions','optimization','reports']
-const paths=['M3 3h7v7H3z M14 3h7v11h-7z M3 14h7v7H3z M14 18h7v3h-7z','M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15','M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 4l9 5','M2 13h5l3-9 4 16 3-7h5','M3 7h17l-4-4 M21 17H4l4 4','M5 2h10l4 4v16H5z M9 10h6 M9 14h6 M9 18h4']
-$('nav').innerHTML=names.map((n,i)=>`<a href="#${ids[i]}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>${n}</a>`).join('')
-$('#mobile').innerHTML=names.map((n,i)=>`<option value="${ids[i]}">${["Dashboard","Incidents","Inventory","Predictions","Transfers","Reports"][i]}</option>`).join('')
-$('#mobile').onchange=e=>location.hash=e.target.value
-const link=(i,t,style='primary')=>`<a class="btn ${style}" href="#${ids[i]}">${t} →</a>`
-const row=(title,sub,right='',tone='')=>`<div class="row"><div><b>${title}</b><small>${sub}</small></div><div class="${tone}">${right}</div></div>`
-const card=(title,body)=>`<article><div class="row"><h2>${title}</h2></div>${body}</article>`
-const stats=(...items)=>'<div class="stats">'+items.map(([t,v,s,c=''])=>`<article><small>${t}</small><strong class="${c}">${v}</strong><small>${s}</small></article>`).join('')+'</div>'
-const bar=(t,v,total,c='cyan')=>`<div class="row"><b>${t}</b><span>${v} kits</span></div><div class="bar"><i class="${c}" style="width:${100*v/total}%"></i></div>`
-const map=`<div class="map"><svg viewBox="0 0 540 310" role="img" aria-label="Schematic of North shelter at a river crossing, with West and East depots"><defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#284352"/></pattern></defs><rect width="540" height="310" fill="url(#g)"/><g fill="none">${Array.from({length:15},(_,i)=>`<path transform="translate(${i*9} ${i*6})" d="M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15" stroke="#26505a"/>`).join('')}<path d="M200 -20Q340 60 255 125T340 330" stroke="#23618a" stroke-width="18"/><path d="M-5 220L114 177 204 188 299 115 425 165 550 104 M114 177L80 75 160 -5 M425 165L365 320 M299 115L380 -5" stroke="#8096a4" stroke-width="4"/></g><g font-family="Segoe UI,sans-serif" font-size="15" fill="#eefaff" font-weight="600" stroke="#102938" stroke-width="4" paint-order="stroke"><circle cx="299" cy="115" r="35" fill="#ffba4720" stroke="#ffca72" stroke-width="1" stroke-dasharray="4 3"/><circle cx="299" cy="115" r="9" fill="#ffca72"/><text x="311" y="96">North shelter</text><rect x="106" y="169" width="16" height="16" fill="#5cdeee"/><text x="58" y="209">West · WH-B</text><rect x="417" y="157" width="16" height="16" fill="#5cdeee"/><text x="404" y="198">East · WH-C</text><text x="502" y="32">↑ N</text></g></svg><small>Schematic · ● Incident &nbsp; ■ Depot</small></div>`
-let days=3,capacity=45,source='B',plan=null,verified=false,title='Cold wave at North shelter',severity='High',events=['Incident reported · North shelter']
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-function render(){
-const i=Math.max(0,ids.indexOf(location.hash.slice(1))),gap=30+10*days,stock=source==='B'?150:90,reserve=source==='B'?40:30,q=Math.min(stock-reserve,gap,capacity),status=verified?'Verified':'Under review'
-$('nav').querySelectorAll('a').forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
-$('#mobile').value=ids[i];$('#crumb').textContent=names[i];$('#counter').textContent='0'+(i+1)+' / 06   ·   Changes last until reload'
-const head=(t,s,action='')=>`<div class="head"><div><h1 tabindex="-1">${t}</h1><small>${s}</small></div>${action}</div>`
-const context=title+' · WH-A · Medical kits'
-const timeline=events.slice().reverse().map((e,k)=>row(e,'Sample event '+(events.length-k))).join('')
-const report='<button onclick="edit()">Edit incident</button>'
-const select=(id,label,values,current)=>`<label>${label}<select id="${id}" onchange="change(this)">${values.map(([v,t])=>`<option value="${v}" ${v==current?'selected':''}>${t}</option>`).join('')}</select></label>`
-let html=''
-if(i===0)html=head('Winter relief overview','North district  /  18 December 2026',link(1,'Review incident'))+
-stats(['Active incidents',1,status,'amber'],['Medical kits',260,'Across 3 warehouses'],['Projected gap',gap+' kits',days+' days to delivery','amber'],['Equipment checks',1,'Inspection due','cyan'])+
-'<div class="grid">'+card('Incident area',map)+card('Priority review',`<span class="cap amber">${severity} severity · INC-018</span><h2>${title}</h2><p>Deliveries to the shelter are delayed. Check whether supplies will last until resupply.</p>`+row('WH-A · Medical kits','20 available · 50 minimum','Low stock','amber')+row('Transfer',plan?'Stock unchanged':'Awaiting review',plan?'Recorded':'No plan')+link(2,'Check inventory',''))+'</div>'+card('Latest activity',row(events.at(-1),'INC-018',link(5,'View log','')))
-if(i===1)html=head('Incident intelligence','INC-018  /  North district',report)+'<div class="grid inc">'+card('Selected incident',map+row(title,'North shelter · WH-A',severity,'amber'))+card('Assessment',row('Shelter access','Winter delivery disruption',status,'amber')+'<p>Cold weather has delayed the supply vehicle. Review medical kit availability at the receiving shelter.</p>'+row('Reported by','Incident officer','Manual report')+'<div class="actions">'+(verified?'':'<button onclick="verify()">Verify assessment</button>')+link(2,'Check supplies')+'</div>')+'</div>'+card('Incident history',timeline)
-if(i===2)html=head('Equipment & inventory',context,link(3,'Estimate shortage'))+stats(['On hand',20,'WH-A · kits'],['Minimum',50,'Safety stock'],['Current deficit',30,'Below minimum','amber'],['Spare stock',170,'WH-B and WH-C','green'])+'<div class="grid">'+card('Medical kits by warehouse',bar('WH-A · North shelter',20,150,'amber')+bar('WH-B · West depot',150,150)+bar('WH-C · East depot',90,150)+row('Minimum reserves','A · 50     /     B · 40     /     C · 30'))+card('Equipment checks',row('Portable generator','EQ-014 · WH-A','Inspect','amber')+row('Space heater','EQ-025 · WH-A','Healthy','green')+'<p>Equipment condition is tracked separately from kit quantities.</p><button onclick="profile()">Open generator profile</button>')+'</div>'
+    const $ = s => document.querySelector(s), names = ['Dashboard', 'Incident intelligence', 'Equipment & inventory', 'Predictions', 'Resource optimization', 'Reports & audit'], ids = ['dashboard', 'incidents', 'inventory', 'predictions', 'optimization', 'reports']
+    const paths = ['M3 3h7v7H3z M14 3h7v11h-7z M3 14h7v7H3z M14 18h7v3h-7z', 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 4l9 5', 'M2 13h5l3-9 4 16 3-7h5', 'M3 7h17l-4-4 M21 17H4l4 4', 'M5 2h10l4 4v16H5z M9 10h6 M9 14h6 M9 18h4']
+    $('nav').innerHTML = names.map((n, i) => `<a href="#${ids[i]}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>${n}</a>`).join('')
+    $('#mobile').innerHTML = names.map((n, i) => `<option value="${ids[i]}">${["Dashboard", "Incidents", "Inventory", "Predictions", "Transfers", "Reports"][i]}</option>`).join('')
+    $('#mobile').onchange = e => location.hash = e.target.value
+    const link = (i, t, style = 'primary') => `<a class="btn ${style}" href="#${ids[i]}">${t} →</a>`
+    const row = (title, sub, right = '', tone = '') => `<div class="row"><div><b>${title}</b><small>${sub}</small></div><div class="${tone}">${right}</div></div>`
+    const card = (title, body) => `<article><div class="row"><h2>${title}</h2></div>${body}</article>`
+    const stats = (...items) => '<div class="stats">' + items.map(([t, v, s, c = '']) => `<article><small>${t}</small><strong class="${c}">${v}</strong><small>${s}</small></article>`).join('') + '</div>'
+    const bar = (t, v, total, c = 'cyan') => `<div class="row"><b>${t}</b><span>${v} kits</span></div><div class="bar"><i class="${c}" style="width:${100 * v / total}%"></i></div>`
+    const map = `<div class="map"><svg viewBox="0 0 540 310" role="img" aria-label="Schematic of North shelter at a river crossing, with West and East depots"><defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#284352"/></pattern></defs><rect width="540" height="310" fill="url(#g)"/><g fill="none">${Array.from({ length: 15 }, (_, i) => `<path transform="translate(${i * 9} ${i * 6})" d="M-180 280Q-40 258 30 121T280 -120 M140 360Q230 145 385 169T600 -15" stroke="#26505a"/>`).join('')}<path d="M200 -20Q340 60 255 125T340 330" stroke="#23618a" stroke-width="18"/><path d="M-5 220L114 177 204 188 299 115 425 165 550 104 M114 177L80 75 160 -5 M425 165L365 320 M299 115L380 -5" stroke="#8096a4" stroke-width="4"/></g><g font-family="Segoe UI,sans-serif" font-size="15" fill="#eefaff" font-weight="600" stroke="#102938" stroke-width="4" paint-order="stroke"><circle cx="299" cy="115" r="35" fill="#ffba4720" stroke="#ffca72" stroke-width="1" stroke-dasharray="4 3"/><circle cx="299" cy="115" r="9" fill="#ffca72"/><text x="311" y="96">North shelter</text><rect x="106" y="169" width="16" height="16" fill="#5cdeee"/><text x="58" y="209">West · WH-B</text><rect x="417" y="157" width="16" height="16" fill="#5cdeee"/><text x="404" y="198">East · WH-C</text><text x="502" y="32">↑ N</text></g></svg><small>Schematic · ● Incident &nbsp; ■ Depot</small></div>`
+    let days = 3, capacity = 45, source = 'B', plan = null, verified = false, title = 'Cold wave at North shelter', severity = 'High', events = ['Incident reported · North shelter']
+    const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+    function render() {
+        const i = Math.max(0, ids.indexOf(location.hash.slice(1))), gap = 30 + 10 * days, stock = source === 'B' ? 150 : 90, reserve = source === 'B' ? 40 : 30, q = Math.min(stock - reserve, gap, capacity), status = verified ? 'Verified' : 'Under review'
+        $('nav').querySelectorAll('a').forEach((a, k) => k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
+        $('#mobile').value = ids[i]; $('#crumb').textContent = names[i]; $('#counter').textContent = '0' + (i + 1) + ' / 06   ·   Changes last until reload'
+        const head = (t, s, action = '') => `<div class="head"><div><h1 tabindex="-1">${t}</h1><small>${s}</small></div>${action}</div>`
+        const context = title + ' · WH-A · Medical kits'
+        const timeline = events.slice().reverse().map((e, k) => row(e, 'Sample event ' + (events.length - k))).join('')
+        const report = '<button onclick="edit()">Edit incident</button>'
+        const select = (id, label, values, current) => `<label>${label}<select id="${id}" onchange="change(this)">${values.map(([v, t]) => `<option value="${v}" ${v == current ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`
+        let html = ''
+        if (i === 0) html = head('Winter relief overview', 'North district  /  18 December 2026', link(1, 'Review incident')) +
+            stats(['Active incidents', 1, status, 'amber'], ['Medical kits', 260, 'Across 3 warehouses'], ['Projected gap', gap + ' kits', days + ' days to delivery', 'amber'], ['Equipment checks', 1, 'Inspection due', 'cyan']) +
+            '<div class="grid">' + card('Incident area', map) + card('Priority review', `<span class="cap amber">${severity} severity · INC-018</span><h2>${title}</h2><p>Deliveries to the shelter are delayed. Check whether supplies will last until resupply.</p>` + row('WH-A · Medical kits', '20 available · 50 minimum', 'Low stock', 'amber') + row('Transfer', plan ? 'Stock unchanged' : 'Awaiting review', plan ? 'Recorded' : 'No plan') + link(2, 'Check inventory', '')) + '</div>' + card('Latest activity', row(events.at(-1), 'INC-018', link(5, 'View log', '')))
+        if (i === 1) html = head('Incident intelligence', 'INC-018  /  North district', report) + '<div class="grid inc">' + card('Selected incident', map + row(title, 'North shelter · WH-A', severity, 'amber')) + card('Assessment', row('Shelter access', 'Winter delivery disruption', status, 'amber') + '<p>Cold weather has delayed the supply vehicle. Review medical kit availability at the receiving shelter.</p>' + row('Reported by', 'Incident officer', 'Manual report') + '<div class="actions">' + (verified ? '' : '<button onclick="verify()">Verify assessment</button>') + link(2, 'Check supplies') + '</div>') + '</div>' + card('Incident history', timeline)
+        if (i === 2) html = head('Equipment & inventory', context, link(3, 'Estimate shortage')) + stats(['On hand', 20, 'WH-A · kits'], ['Minimum', 50, 'Safety stock'], ['Current deficit', 30, 'Below minimum', 'amber'], ['Spare stock', 170, 'WH-B and WH-C', 'green']) + '<div class="grid">' + card('Medical kits by warehouse', bar('WH-A · North shelter', 20, 150, 'amber') + bar('WH-B · West depot', 150, 150) + bar('WH-C · East depot', 90, 150) + row('Minimum reserves', 'A · 50     /     B · 40     /     C · 30')) + card('Equipment checks', row('Portable generator', 'EQ-014 · WH-A', 'Inspect', 'amber') + row('Space heater', 'EQ-025 · WH-A', 'Healthy', 'green') + '<p>Equipment condition is tracked separately from kit quantities.</p><button onclick="profile()">Open generator profile</button>') + '</div>'
 
-if(i===3)html=head('Shortage forecast',context,link(4,'Review transfer'))+'<div class="grid">'+card('Delivery scenario',select('days','Days until delivery',[[1,'1 day · normal'],[3,'3 days · cold wave'],[5,'5 days · extended delay']],days)+row('Daily use','Scenario assumption','10 kits')+row('Minimum reserve','WH-A','50 kits')+row('Available now','WH-A','20 kits'))+card('Projected shortage',`<div class="big amber">${gap} kits</div><p>${gap-40} more than a normal delivery cycle.</p>`+bar('Normal',40,80,'green')+bar('Selected delay',gap,80,'amber'))+'</div>'+card('How this estimate works',`<p>10 kits/day × ${days} days + 50 reserve = ${gap+20} needed. Subtract 20 on hand to get ${gap} missing kits.</p><small>Rule-based scenario estimate · No trained model</small>`)
-if(i===4)html=head('Review transfer',context,link(3,'Edit delay',''))+'<div class="grid">'+card('Transfer settings',select('source','Sending warehouse',[['B','WH-B · West depot'],['C','WH-C · East depot']],source)+select('capacity','Vehicle capacity',[ [0,'Unavailable'],[45,'45 kits'],[60,'60 kits'],[90,'90 kits']],capacity)+row('Source reserve',stock+' on hand',reserve+' protected')+row('Destination target',days+' days to resupply',gap+20+' kits'))+card('Proposed shipment',`<div class="big cyan">${q} kits</div><small>WH-${source} → WH-A · Projected balances</small><div class="notice ${gap>q?'amber':'green'}">${q===0?'No vehicle available. Change capacity.':gap>q?(gap-q)+' kits still needed. Limited by '+(q===capacity?'vehicle capacity.':'source reserve.'):'Projected need fully covered.'}</div>`+row('WH-'+source,'After shipment',stock+' → '+(stock-q))+row('WH-A','After receipt','20 → '+(20+q))+(q?plan?link(5,'View recorded plan'):`<button class="primary" onclick="record(${q},${gap})">Record recommendation</button>`:''))+'</div><p>Preview only. Recording a plan leaves inventory unchanged. Approval and receipt are separate future steps.</p>'
-if(i===5)html=head('Reports & audit',context,'<button onclick="window.print()">Print summary</button>')+'<div class="grid">'+card('Incident summary',row('Assessment','INC-018',status)+row('Projected shortage',days+' days to delivery',gap+' kits','amber')+(plan?row('Recorded recommendation','WH-'+source+' → WH-A',plan+' kits')+row('Remaining gap','If received',gap-plan+' kits',gap>plan?'amber':'green'):'<p>No recommendation recorded for these settings.</p>')+'<div class="notice cyan">Sample log only · Stock unchanged</div>'+link(4,'Review plan',''))+card('Activity · newest first',timeline)+'</div>'+link(0,'Return to dashboard','')
-$('#view').innerHTML=html
-}
-function change(el){const id=el.id;if(id==='days')days=+el.value;else if(id==='capacity')capacity=+el.value;else source=el.value;plan=null;render();$('#'+id).focus()}
-function record(q,g){plan=q;events.push('Suggested '+q+' kits from WH-'+source+' · '+(g-q)+' still needed');location.hash='reports'}
-function verify(){verified=true;events.push('Shelter assessment verified');render();$('h1').focus()}
-function profile(){$('#modal').innerHTML='<h2>Portable generator · EQ-014</h2>'+row('Health score','Sample inspection','62 / 100','amber')+row('Maintenance','Inspection due','WH-A')+'<p>Check the generator before use. The score reflects reported condition.</p><form method="dialog"><button>Close</button></form>';$('#modal').showModal()}
-function edit(){$('#modal').innerHTML=`<form method="dialog"><h2>Edit INC-018</h2><label>Incident title<input id="title" required pattern=".*\\S.*" minlength="3" maxlength="120" value="${title}"></label><label>Severity<select id="severity">${['Low','Medium','High','Critical'].map(s=>'<option '+(severity===s?'selected':'')+'>'+s+'</option>').join('')}</select></label><p>North shelter · WH-A. Saving reopens assessment and clears the current plan.</p><div class="actions"><button class="primary">Save changes</button><button type="button" onclick="document.querySelector('dialog').close()">Cancel</button></div></form>`;$('#modal form').onsubmit=()=>{title=esc($('#title').value);severity=$('#severity').value;verified=false;plan=null;events.push('Updated incident · '+title);render()};$('#modal').showModal()}
-window.onhashchange=()=>{render();window.scrollTo(0,0);$('h1').focus({preventScroll:true})};render()
-</script></html>
+        if (i === 3) html = head('Shortage forecast', context, link(4, 'Review transfer')) + '<div class="grid">' + card('Delivery scenario', select('days', 'Days until delivery', [[1, '1 day · normal'], [3, '3 days · cold wave'], [5, '5 days · extended delay']], days) + row('Daily use', 'Scenario assumption', '10 kits') + row('Minimum reserve', 'WH-A', '50 kits') + row('Available now', 'WH-A', '20 kits')) + card('Projected shortage', `<div class="big amber">${gap} kits</div><p>${gap - 40} more than a normal delivery cycle.</p>` + bar('Normal', 40, 80, 'green') + bar('Selected delay', gap, 80, 'amber')) + '</div>' + card('How this estimate works', `<p>10 kits/day × ${days} days + 50 reserve = ${gap + 20} needed. Subtract 20 on hand to get ${gap} missing kits.</p><small>Rule-based scenario estimate · No trained model</small>`)
+        if (i === 4) html = head('Review transfer', context, link(3, 'Edit delay', '')) + '<div class="grid">' + card('Transfer settings', select('source', 'Sending warehouse', [['B', 'WH-B · West depot'], ['C', 'WH-C · East depot']], source) + select('capacity', 'Vehicle capacity', [[0, 'Unavailable'], [45, '45 kits'], [60, '60 kits'], [90, '90 kits']], capacity) + row('Source reserve', stock + ' on hand', reserve + ' protected') + row('Destination target', days + ' days to resupply', gap + 20 + ' kits')) + card('Proposed shipment', `<div class="big cyan">${q} kits</div><small>WH-${source} → WH-A · Projected balances</small><div class="notice ${gap > q ? 'amber' : 'green'}">${q === 0 ? 'No vehicle available. Change capacity.' : gap > q ? (gap - q) + ' kits still needed. Limited by ' + (q === capacity ? 'vehicle capacity.' : 'source reserve.') : 'Projected need fully covered.'}</div>` + row('WH-' + source, 'After shipment', stock + ' → ' + (stock - q)) + row('WH-A', 'After receipt', '20 → ' + (20 + q)) + (q ? plan ? link(5, 'View recorded plan') : `<button class="primary" onclick="record(${q},${gap})">Record recommendation</button>` : '')) + '</div><p>Preview only. Recording a plan leaves inventory unchanged. Approval and receipt are separate future steps.</p>'
+        if (i === 5) html = head('Reports & audit', context, '<button onclick="window.print()">Print summary</button>') + '<div class="grid">' + card('Incident summary', row('Assessment', 'INC-018', status) + row('Projected shortage', days + ' days to delivery', gap + ' kits', 'amber') + (plan ? row('Recorded recommendation', 'WH-' + source + ' → WH-A', plan + ' kits') + row('Remaining gap', 'If received', gap - plan + ' kits', gap > plan ? 'amber' : 'green') : '<p>No recommendation recorded for these settings.</p>') + '<div class="notice cyan">Sample log only · Stock unchanged</div>' + link(4, 'Review plan', '')) + card('Activity · newest first', timeline) + '</div>' + link(0, 'Return to dashboard', '')
+        $('#view').innerHTML = html
+    }
+    function change(el) { const id = el.id; if (id === 'days') days = +el.value; else if (id === 'capacity') capacity = +el.value; else source = el.value; plan = null; render(); $('#' + id).focus() }
+    function record(q, g) { plan = q; events.push('Suggested ' + q + ' kits from WH-' + source + ' · ' + (g - q) + ' still needed'); location.hash = 'reports' }
+    function verify() { verified = true; events.push('Shelter assessment verified'); render(); $('h1').focus() }
+    function profile() { $('#modal').innerHTML = '<h2>Portable generator · EQ-014</h2>' + row('Health score', 'Sample inspection', '62 / 100', 'amber') + row('Maintenance', 'Inspection due', 'WH-A') + '<p>Check the generator before use. The score reflects reported condition.</p><form method="dialog"><button>Close</button></form>'; $('#modal').showModal() }
+    function edit() { $('#modal').innerHTML = `<form method="dialog"><h2>Edit INC-018</h2><label>Incident title<input id="title" required pattern=".*\\S.*" minlength="3" maxlength="120" value="${title}"></label><label>Severity<select id="severity">${['Low', 'Medium', 'High', 'Critical'].map(s => '<option ' + (severity === s ? 'selected' : '') + '>' + s + '</option>').join('')}</select></label><p>North shelter · WH-A. Saving reopens assessment and clears the current plan.</p><div class="actions"><button class="primary">Save changes</button><button type="button" onclick="document.querySelector('dialog').close()">Cancel</button></div></form>`; $('#modal form').onsubmit = () => { title = esc($('#title').value); severity = $('#severity').value; verified = false; plan = null; events.push('Updated incident · ' + title); render() }; $('#modal').showModal() }
+    window.onhashchange = () => { render(); window.scrollTo(0, 0); $('h1').focus({ preventScroll: true }) }; render()
+</script>
+
+</html>
