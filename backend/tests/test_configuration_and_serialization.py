@@ -14,6 +14,7 @@ from fastapi import HTTPException
 
 
 def test_remote_postgres_configuration_enforces_tls_without_printing_url(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("STORAGE_MODE", "postgres")
     configured = Settings(
         _env_file=None,
@@ -31,6 +32,7 @@ def test_remote_postgres_configuration_enforces_tls_without_printing_url(monkeyp
 
 
 def test_local_postgres_configuration_uses_psycopg_and_no_required_tls(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("STORAGE_MODE", "postgres")
     configured = Settings(
         _env_file=None,

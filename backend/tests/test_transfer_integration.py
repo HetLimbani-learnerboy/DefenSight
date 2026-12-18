@@ -123,7 +123,8 @@ def test_transfer_approval_and_partial_receipt_are_atomic_and_idempotent(pg_sess
     result = decide_transfer(db, rejected_id, False, user.id, "Keep the remaining source stock for local demand.")
     assert result["status"] == "REJECTED"
     db.refresh(source); db.refresh(destination)
-    assert (source.quantity_on_hand, destination.quantity_on_hand) == (105, 65)
+    # Rejection moves nothing. Only 40 of the 45 delivered kits were usable.
+    assert (source.quantity_on_hand, destination.quantity_on_hand) == (105, 60)
     assert db.scalar(select(func.count(StockMovement.id))) == 3
 
 

@@ -70,3 +70,9 @@ The longer-term ideas include delay comparisons, notifications, shift handovers,
 The localhost simulation model selector in Services.tsx appears after Check SAM build. Switching clears the old draft. Only Bedrock briefing invokes a model.
 
 See [Crisis drill](SIMULATION.md#crisis-drill) for the simulation approval flow, convoy timeline and Bedrock comparison.
+
+## Verifying Stage 1
+
+Run the production build and inventory tests from frontend with Node 24. Run `node src/needs/smoke.cjs` with Playwright available, CHROME_PATH pointing to Chrome and TEST_PYTHON pointing to the backend virtual environment. The suite starts a memory API. It checks that editing capacity discards late success responses and changing the source discards late failures. It also checks the 45 and 60 kit proposals, infeasible reserve, audit counts and unchanged balances.
+
+Run `python -m pytest -q` from backend with STORAGE_MODE=memory. For all three PostgreSQL checks, set TEST_DATABASE_URL to a disposable PostGIS database with "test" in its name and DATABASE_URL to a different database URL for the isolation check. Never use shared records as test fixtures. The transfer service flushes new events before reading their timestamps. In the partial receipt example, 45 delivered kits include 5 damaged kits. The destination goes from 20 to 60 usable kits and stays at 60 after rejection of another request.
